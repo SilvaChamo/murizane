@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-marinho: #0b2f6b;
+  --color-azul: #1565c8;
+  --color-agua: #29a8e0;
+  --color-gelo: #eef7fd;
+  --color-linha: #d3e6f6;
+  --font-sans: var(--font-texto);
+  --font-titulo: var(--font-marca);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-marinho);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titulo);
+}
+
+@layer components {
+  .pagina {
+    @apply mx-auto w-full max-w-[calc(1280px+2rem)] px-4;
+  }
+  .botao {
+    @apply inline-flex h-8 cursor-pointer items-center justify-center rounded-full bg-azul px-4 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-marinho;
+  }
+  .botoes-grandes .botao {
+    @apply h-11 px-6;
+  }
+  .botao-claro {
+    @apply bg-white text-azul ring-1 ring-linha ring-inset hover:bg-gelo hover:text-marinho;
+  }
+  .titulo {
+    @apply text-2xl leading-tight font-extrabold sm:text-3xl md:text-4xl;
+  }
+  .texto {
+    @apply mt-3 max-w-xl text-sm sm:text-[15px] lg:text-base;
+  }
+  /* Títulos pequenos (cartões, itens, perguntas) e descrições: tamanho cheio no computador, menor nos ecrãs pequenos. */
+  .titulo-pequeno {
+    @apply text-lg leading-snug font-bold sm:text-xl lg:text-2xl;
+  }
+  .descricao {
+    @apply text-sm leading-normal sm:text-[15px] lg:text-base;
+  }
+  .campo {
+    @apply mt-1 h-10 w-full rounded-lg border border-linha bg-white px-3 text-base font-normal;
+  }
+}
+
+.waves {
+  position: relative;
+  width: 100%;
+  height: 90px;
+}
+
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+
+@keyframes move-forever {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+.entra > * {
+  animation: subir 0.6s ease-out 0.2s backwards;
+}
+
+.entra > :nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.entra > :nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes correr-tempo {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

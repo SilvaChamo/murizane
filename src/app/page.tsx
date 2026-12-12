@@ -1,0 +1,88 @@
+import Link from "next/link";
+import { DaFonteAMesa } from "@/components/fonte";
+import { Banner } from "@/components/home-4/banner";
+import { Icone } from "@/components/home-4/icone";
+import { Momentos } from "@/components/home-4/momentos";
+import { Newsletter } from "@/components/home-4/newsletter";
+import { Produtos } from "@/components/home-4/produtos";
+import { SlideTransporte } from "@/components/home-4/slide-transporte";
+import { empresa } from "@/lib/dados";
+
+function Cabeca({ titulo, ligacao }: { titulo: string; ligacao?: string }) {
+  return (
+    <div className="flex items-end justify-between gap-3">
+      <div>
+        <span className="mb-2 block h-1 w-8 rounded-full bg-azul" />
+        <h2 className="titulo">{titulo}</h2>
+      </div>
+      {ligacao && (
+        <Link href="/produtos" className="flex items-center gap-2 pb-1 text-sm font-bold hover:text-azul">
+          {ligacao} <Icone nome="seta" className="size-4" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+const vantagens = [
+  { icone: "camiao", titulo: "Transporte grátis", texto: "Para Maputo e Matola" },
+  { icone: "escudo", titulo: "Água analisada", texto: "Ensaios de laboratório" },
+  { icone: "retorno", titulo: "Garrafão retornável", texto: "De 18,9 litros" },
+  { icone: "telefone", titulo: "Fale connosco", texto: `+258 ${empresa.telefones[0]}` },
+] as const;
+
+export default function Inicio() {
+  return (
+    <div className="home-4 botoes-grandes">
+      <Banner />
+
+      <section className="pagina pt-10">
+        <Cabeca titulo="Os nossos produtos" ligacao="Ver produtos" />
+        <Produtos />
+      </section>
+
+      <section className="pagina pt-10 pb-[100px]">
+        <div className="relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-r from-[#d4e7f1] via-gelo to-white md:min-h-72 md:flex-row">
+          <div className="relative flex flex-col justify-center p-6 md:w-1/2 lg:p-10">
+            <p className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold sm:text-sm">Entrega sem custo</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+              Transporte <span className="text-azul">grátis</span>
+            </h2>
+            <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório.</p>
+            <Link href="/produtos" className="botao mt-5 w-fit gap-2 bg-marinho hover:bg-azul">
+              Fazer encomenda <Icone nome="seta" className="size-4" />
+            </Link>
+          </div>
+          <SlideTransporte />
+        </div>
+      </section>
+
+      <DaFonteAMesa />
+
+      <section className="pagina pt-10">
+        <Cabeca titulo="Um tamanho para cada momento" />
+        <Momentos />
+      </section>
+
+      <section aria-label="Vantagens" className="pagina py-8">
+        <ul className="grid grid-cols-2 gap-y-6 lg:grid-cols-4 lg:divide-x lg:divide-linha">
+          {vantagens.map((v) => (
+            <li key={v.titulo} className="flex items-center gap-3 lg:justify-center">
+              <Icone nome={v.icone} className="size-8" />
+              <div>
+                <h3 className="titulo-pequeno">{v.titulo}</h3>
+                {v.icone === "telefone" ? (
+                  <a href={`tel:+258${empresa.telefones[0].replaceAll(" ", "")}`} className="descricao hover:text-azul">{v.texto}</a>
+                ) : (
+                  <p className="descricao">{v.texto}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Newsletter />
+    </div>
+  );
+}
