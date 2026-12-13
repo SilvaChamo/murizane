@@ -36,7 +36,7 @@ export default function Sobre() {
           <p className="text-xs font-bold tracking-wide text-azul uppercase sm:text-sm">Água Murizane</p>
           <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">Quem somos</h2>
           <p className="descricao mt-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">A Murizane nasceu na Matola com uma ideia simples: pôr na mesa das famílias uma água mineral de confiança, a um preço que se pode pagar todos os dias. Vem de um aquífero a 68 metros de profundidade, onde a terra a guarda longe de óleos e impurezas, e chega à garrafa com a suavidade da origem.</p>
-          <p className="descricao mt-3 text-[15px] leading-relaxed sm:text-base lg:text-lg">A água é a primeira coisa que o corpo pede: refresca, transporta os nutrientes e ajuda a manter a temperatura. Num clima quente como o nosso, beber boa água ao longo do dia é cuidar da saúde.</p>
+          <p className="descricao mt-3 text-[15px] leading-relaxed sm:text-base lg:text-lg">Há valores de que não abrimos mão: a mesma qualidade em cada garrafa, higiene do enchimento à tampa, honestidade no preço e palavra cumprida nas entregas. E o mesmo respeito por todos os clientes, seja uma família, um escritório ou uma mercearia.</p>
         </div>
         <div className="grid aspect-square grid-cols-2 grid-rows-2 gap-3 sm:aspect-[4/3] lg:order-first lg:aspect-[6/5]">
           <div className="relative row-span-2">
@@ -60,8 +60,8 @@ export default function Sobre() {
         <h2 className="sr-only">Missão e visão</h2>
         <ul className="relative mx-auto grid w-full max-w-[calc(70rem+2rem)] gap-4 px-4 pt-6 pb-16 md:grid-cols-2 md:gap-6 lg:pb-24">
           {principios.map((p) => (
-            <li key={p.titulo} className="flex flex-col items-center rounded-2xl bg-white px-6 py-6 text-center shadow-[0_14px_34px_rgb(7_29_69/0.35)] lg:px-10">
-              <span className="grid size-11 place-items-center rounded-full bg-azul text-white outline-2 outline-offset-4 outline-azul">
+            <li key={p.titulo} className="relative flex flex-col items-center rounded-2xl bg-white px-6 py-6 text-center shadow-[0_14px_34px_rgb(7_29_69/0.35)] lg:px-10 after:absolute after:inset-x-6 after:bottom-0 after:h-1 after:rounded-full after:bg-agua">
+              <span className="grid size-11 place-items-center rounded-full bg-azul text-white outline-2 outline-offset-4 outline-agua">
                 <Icone nome={p.icone} className="size-5" />
               </span>
               <h3 className="titulo-pequeno mt-3 text-[26px] sm:text-3xl lg:text-[34px]">{p.titulo}</h3>
@@ -114,7 +114,7 @@ export default function Sobre() {
           <ol className="relative grid gap-6 md:grid-cols-4 md:gap-3">
             {zonas.map((z, i) => (
               <li key={z} className="flex items-center gap-4 text-left md:flex-col md:text-center">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-azul text-white ring-8 ring-white outline-2 outline-offset-[5px] outline-azul">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-azul text-white ring-8 ring-white outline-2 outline-offset-[5px] outline-agua">
                   <Icone nome={i ? "local" : "camiao"} className="size-6" />
                 </span>
                 <span className="titulo-pequeno">{z}</span>
