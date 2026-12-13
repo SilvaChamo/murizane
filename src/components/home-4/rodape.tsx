@@ -49,7 +49,7 @@ export function RodapeHome4() {
         </div>
       </div>
       <div className="bg-[#041230]">
-        <p className="pagina py-4 text-xs">© 2026 {empresa.nome} — {empresa.proprietaria}. Todos os direitos reservados.</p>
+        <p className="pagina py-4 text-xs">© 2026 {empresa.nome} — {empresa.proprietaria}. Todos os direitos reservados</p>
       </div>
     </footer>
   );
