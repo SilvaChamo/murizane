@@ -8,6 +8,7 @@ const fotos = {
   "Produtos/Maquina.webp": "escritorio.webp",
   "Produtos/MaquinaII.webp": "dispensador.webp",
   "IMG/Em casa.jpg": "em-casa.jpg",
+  "Slides/Banner.webp": "quem-somos.webp",
   "IMG/Filtragem.webp": "fabrica.webp",
   "BG/bg1.webp": "fundo-mar.webp",
   "Produtos/2/350mL.webp": "produto-350ml.webp",
