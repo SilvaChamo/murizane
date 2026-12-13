@@ -14,14 +14,14 @@ import { empresa } from "@/lib/dados";
 export const metadata: Metadata = { title: "Sobre nós" };
 
 const principios = [
-  { icone: "gota", titulo: "Missão", texto: "Levar água mineral de qualidade a casas, escritórios e comércios, a um preço acessível, com higiene em cada etapa e respeito por quem compra." },
-  { icone: "olho", titulo: "Visão", texto: "Ser a água de confiança das famílias moçambicanas, a começar por Maputo, Matola e Xai-Xai, reconhecida pela qualidade que se mantém sempre igual." },
+  { icone: "gota", titulo: "Missão", texto: "Levar água mineral de qualidade a casas, escritórios e comércios, a um preço acessível, com higiene em cada etapa e respeito por quem compra" },
+  { icone: "olho", titulo: "Visão", texto: "Ser a água de confiança das famílias moçambicanas, a começar por Maputo, Matola e Xai-Xai, reconhecida pela qualidade que se mantém sempre igual" },
 ] as const;
 
 const cuidados = [
-  { icone: "filtro", titulo: "Higiene no processamento", texto: "Mantemos os locais de processamento em óptimas condições de higiene, para evitar a contaminação." },
-  { icone: "escudo", titulo: "Água protegida", texto: "Conservamos a água protegida da luz e de substâncias nocivas." },
-  { icone: "gota", titulo: "Análises de laboratório", texto: "Certificamos a qualidade que chega ao cliente." },
+  { icone: "filtro", titulo: "Higiene no processamento", texto: "Mantemos os locais de processamento em óptimas condições de higiene, para evitar a contaminação" },
+  { icone: "escudo", titulo: "Água protegida", texto: "Conservamos a água protegida da luz e de substâncias nocivas" },
+  { icone: "gota", titulo: "Análises de laboratório", texto: "Certificamos a qualidade que chega ao cliente" },
 ] as const;
 
 const zonas = ["Matola", "Cidade de Maputo", "Província de Maputo", "Xai-Xai"];
@@ -35,8 +35,8 @@ export default function Sobre() {
         <div>
           <p className="text-xs font-bold tracking-wide text-azul uppercase sm:text-sm">Água Murizane</p>
           <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">Quem somos</h2>
-          <p className="descricao mt-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">A Murizane nasceu na Matola com uma ideia simples: pôr na mesa das famílias uma água mineral de confiança, a um preço que se pode pagar todos os dias. Vem de um aquífero a 68 metros de profundidade, onde a terra a guarda longe de óleos e impurezas, e chega à garrafa com a suavidade da origem.</p>
-          <p className="descricao mt-3 text-[15px] leading-relaxed sm:text-base lg:text-lg">Há valores de que não abrimos mão: a mesma qualidade em cada garrafa, higiene do enchimento à tampa, honestidade no preço e palavra cumprida nas entregas. E o mesmo respeito por todos os clientes, seja uma família, um escritório ou uma mercearia.</p>
+          <p className="descricao mt-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">A Murizane nasceu na Matola com uma ideia simples: pôr na mesa das famílias uma água mineral de confiança, a um preço que se pode pagar todos os dias. Vem de um aquífero a 68 metros de profundidade, onde a terra a guarda longe de óleos e impurezas, e chega à garrafa com a suavidade da origem</p>
+          <p className="descricao mt-3 text-[15px] leading-relaxed sm:text-base lg:text-lg">Há valores de que não abrimos mão: a mesma qualidade em cada garrafa, higiene do enchimento à tampa, honestidade no preço e palavra cumprida nas entregas. E o mesmo respeito por todos os clientes, seja uma família, um escritório ou uma mercearia</p>
         </div>
         <div className="grid aspect-square grid-cols-2 grid-rows-2 gap-3 sm:aspect-[4/3] lg:order-first lg:aspect-[6/5]">
           <div className="relative row-span-2">
@@ -75,7 +75,7 @@ export default function Sobre() {
         <div className="pagina grid items-center gap-10 py-14 lg:grid-cols-2 lg:items-stretch lg:gap-16">
           <div>
             <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">O que fazemos</h2>
-            <p className="descricao mt-2">A {empresa.proprietaria} faz a captação e a comercialização da Água Mineral Murizane, suave, agradável e muito acessível no mercado.</p>
+            <p className="descricao mt-2">A {empresa.proprietaria} faz a captação e a comercialização da Água Mineral Murizane, suave, agradável e muito acessível no mercado</p>
             <ul className="mt-6 divide-y divide-linha border-y border-linha">
               {cuidados.map((c) => (
                 <li key={c.titulo} className="flex gap-4 py-4">
@@ -101,8 +101,8 @@ export default function Sobre() {
         <Image src={mar} alt="" fill sizes="100vw" className="object-cover opacity-60" />
         <blockquote className="pagina relative py-14 text-center [text-shadow:0_1px_8px_rgb(7_29_69/0.8)] lg:py-20">
           <Icone nome="gota" className="mx-auto size-18 stroke-1" />
-          <p className="mx-auto max-w-3xl font-titulo text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">A diferença está na qualidade.</p>
-          <p className="mx-auto max-w-2xl text-base text-balance lg:text-lg">Beba água com qualidade, para o bem da sua saúde e da sua família, vinda de um aquífero a 68 metros de profundidade e engarrafada com higiene</p>
+          <p className="mx-auto max-w-3xl font-titulo text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">A diferença está na qualidade</p>
+          <p className="mx-auto max-w-2xl text-base lg:text-lg">Beba água com qualidade, para o bem da sua saúde e da sua família, vinda <br className="hidden sm:block" />de um aquífero a 68 metros de profundidade</p>
         </blockquote>
       </section>
 

@@ -50,7 +50,7 @@ export default function Inicio() {
               <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
                 Transporte <span className="text-azul">grátis</span>
               </h2>
-              <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório.</p>
+              <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório</p>
               <Link href="/produtos" className="botao mt-5 w-fit gap-2 bg-marinho hover:bg-azul">
                 Fazer encomenda <Icone nome="seta" className="size-4" />
               </Link>

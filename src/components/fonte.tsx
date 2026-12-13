@@ -52,7 +52,7 @@ export function DaFonteAMesa() {
         <div className="md:sticky md:top-[4.25rem] md:self-start">
           <p className="font-titulo text-7xl leading-none font-extrabold sm:text-8xl">68 m</p>
           <h2 className="titulo mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] min-[75rem]:whitespace-nowrap xl:text-[2.875rem]">Da fonte até à sua mesa</h2>
-          <p className="texto lg:text-lg">É a profundidade do aquífero de onde vem a Água Murizane. Daí até si são seis passos.</p>
+          <p className="texto lg:text-lg">É a profundidade do aquífero de onde vem a Água Murizane. Daí até si são seis passos</p>
         </div>
         <div>
           <div ref={linha} className="relative">

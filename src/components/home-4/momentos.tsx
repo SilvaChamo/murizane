@@ -9,9 +9,9 @@ import praia from "@/fotos/hero-praia.webp";
 
 // Mais do que uma foto: o cartão alterna entre elas.
 const momentos: { produto: string; nome: string; texto: string; tamanhos: string[]; fotos: { src: StaticImageData; foco: string }[] }[] = [
-  { produto: "5l", nome: "Em casa", texto: "Para a mesa de todos os dias e para o dispensador da família.", tamanhos: ["5 L", "12 L", "18,9 L"], fotos: [{ src: emCasa, foco: "object-[50%_8%]" }, { src: cozinha, foco: "object-[42%_center]" }] },
-  { produto: "350ml", nome: "Na praia e em passeio", texto: "Garrafas que cabem na geleira e na mochila.", tamanhos: ["350 ml", "0,5 L", "1,5 L"], fotos: [{ src: praia, foco: "object-[72%_center]" }] },
-  { produto: "18l", nome: "No escritório", texto: "Garrafão no dispensador e garrafas para as reuniões.", tamanhos: ["0,5 L", "12 L", "18,9 L"], fotos: [{ src: escritorio, foco: "object-[82%_center]" }] },
+  { produto: "5l", nome: "Em casa", texto: "Para a mesa de todos os dias e para o dispensador da família", tamanhos: ["5 L", "12 L", "18,9 L"], fotos: [{ src: emCasa, foco: "object-[50%_8%]" }, { src: cozinha, foco: "object-[42%_center]" }] },
+  { produto: "350ml", nome: "Na praia e em passeio", texto: "Garrafas que cabem na geleira e na mochila", tamanhos: ["350 ml", "0,5 L", "1,5 L"], fotos: [{ src: praia, foco: "object-[72%_center]" }] },
+  { produto: "18l", nome: "No escritório", texto: "Garrafão no dispensador e garrafas para as reuniões", tamanhos: ["0,5 L", "12 L", "18,9 L"], fotos: [{ src: escritorio, foco: "object-[82%_center]" }] },
 ];
 
 // No computador o primeiro painel está aberto; o apontado abre e os outros encolhem; no telemóvel ficam uns por baixo dos outros, já com tudo à vista.

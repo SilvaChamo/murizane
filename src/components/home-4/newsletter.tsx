@@ -17,7 +17,7 @@ export function Newsletter() {
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-azul"><Icone nome="carta" className="size-6" /></span>
           <div>
             <h2 className="titulo-pequeno font-extrabold">Receba as nossas novidades</h2>
-            <p className="descricao">As novidades da Água Murizane no seu e-mail.</p>
+            <p className="descricao">As novidades da Água Murizane no seu e-mail</p>
           </div>
         </div>
         <form onSubmit={enviar} className="w-full md:max-w-md">

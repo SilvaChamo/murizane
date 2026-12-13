@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Contactos" };
 const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(empresa.morada)}`;
 const canais = [
   { icone: "telefone", titulo: "Telefone", texto: empresa.telefones.map((t) => `+258 ${t}`).join("\n"), accao: "Ligar agora", href: `tel:+258${empresa.telefones[0].replaceAll(" ", "")}` },
-  { icone: "whatsapp", titulo: "WhatsApp", texto: "Encomendas e dúvidas por mensagem.", accao: "Abrir conversa", href: `https://wa.me/${empresa.whatsapp}` },
+  { icone: "whatsapp", titulo: "WhatsApp", texto: "Encomendas e dúvidas por mensagem", accao: "Abrir conversa", href: `https://wa.me/${empresa.whatsapp}` },
   { icone: "carta", titulo: "E-mail", texto: [empresa.email, empresa.emailVendas].map((e) => <a key={e} href={`mailto:${e}`} className="block hover:text-azul">{e}</a>), accao: "Escrever e-mail", href: `mailto:${empresa.email}` },
   { icone: "local", titulo: "Morada", texto: "Fomento, Rua 142\nMaputo, Matola", accao: "Ver no mapa", href: mapa },
 ] as const;
@@ -18,7 +18,7 @@ const canais = [
 export default function Contactos() {
   return (
     <>
-      <TopoPagina titulo="Contactos" texto="Encomendas, revenda ou uma dúvida: fale connosco." />
+      <TopoPagina titulo="Contactos" texto="Encomendas, revenda ou uma dúvida: fale connosco" />
 
       <ul className="pagina grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {canais.map((c) => (
@@ -47,7 +47,7 @@ export default function Contactos() {
         <div className="flex flex-col items-start gap-4 rounded-2xl bg-marinho p-6 text-white md:flex-row md:items-center md:justify-between lg:px-8">
           <div>
             <h2 className="titulo-pequeno">Quer vender a Água Murizane?</h2>
-            <p className="descricao">Abastecemos mercearias, supermercados, lojas e distribuidores.</p>
+            <p className="descricao">Abastecemos mercearias, supermercados, lojas e distribuidores</p>
           </div>
           <Link href="/revenda" className="botao gap-2">
             Torne-se parceiro <Icone nome="seta" className="size-4" />

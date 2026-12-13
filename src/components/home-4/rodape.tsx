@@ -21,7 +21,7 @@ export function RodapeHome4() {
       <div className="pagina grid gap-8 py-10 text-sm sm:grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_2fr_3fr]">
         <div>
           <Image src="/logo.png" alt={empresa.nome} width={392} height={227} className="h-14 w-auto brightness-0 invert" />
-          <p className="mt-3 max-w-xs">Água mineral pura, orgulhosamente moçambicana. Vem de um aquífero a 68 metros de profundidade, é analisada em laboratório e engarrafada pela {empresa.proprietaria}.</p>
+          <p className="mt-3 max-w-xs">Água mineral pura, orgulhosamente moçambicana. Vem de um aquífero a 68 metros de profundidade, é analisada em laboratório e engarrafada pela {empresa.proprietaria}</p>
           <div className="mt-4 flex gap-3">
             {redes.map((r) => (
               <a key={r.nome} href={r.href} target="_blank" rel="noreferrer" aria-label={r.nome} className="grid size-9 place-items-center rounded-full bg-white/10 hover:bg-azul">

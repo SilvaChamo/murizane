@@ -21,7 +21,7 @@ export function TemasPerguntas() {
         </nav>
         <div className="rounded-2xl bg-marinho px-4 py-6 text-center text-white max-lg:order-last lg:mt-4">
           <h2 className="titulo-pequeno lg:whitespace-nowrap">Não encontrou a resposta?</h2>
-          <p className="descricao mt-1">Escreva-nos ou ligue para <span className="whitespace-nowrap">+258 {empresa.telefones[0]}</span>.</p>
+          <p className="descricao mt-1">Escreva-nos ou ligue para <span className="whitespace-nowrap">+258 {empresa.telefones[0]}</span></p>
           <a href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noreferrer" className="botao botao-claro mt-4 gap-2">
             <Icone nome="whatsapp" className="size-4" /> Perguntar no WhatsApp
           </a>

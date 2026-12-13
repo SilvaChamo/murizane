@@ -15,7 +15,7 @@ const slides = [
   {
     etiqueta: "Lucro que cresce, qualidade que conquista",
     titulo: ["Seja um revendedor", "Murizane"],
-    texto: "Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores.",
+    texto: "Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores",
     accao: "Torne-se parceiro",
     href: "/revenda",
     imagem: ondas,
@@ -27,7 +27,7 @@ const slides = [
   {
     etiqueta: "Gelada ou natural",
     titulo: ["Como você prefere?", "Gelada ou natural"],
-    texto: "O sabor puro da natureza, sempre fresco consigo.",
+    texto: "O sabor puro da natureza, sempre fresco consigo",
     accao: "Ver produtos",
     href: "/produtos",
     imagem: gelo,
@@ -38,7 +38,7 @@ const slides = [
   {
     etiqueta: "Para o seu escritório",
     titulo: ["Mais hidratação,", "mais produtividade"],
-    texto: "A energia e frescura que a sua empresa precisa todos os dias.",
+    texto: "A energia e frescura que a sua empresa precisa todos os dias",
     accao: "Fazer encomenda",
     href: "/produtos",
     imagem: escritorio,
@@ -49,7 +49,7 @@ const slides = [
   {
     etiqueta: "Há mais de 12 anos na Matola",
     titulo: ["Água mineral pura", "na sua mesa"],
-    texto: "Captada a 68 metros de profundidade, sem gás, em garrafas e garrafão.",
+    texto: "Captada a 68 metros de profundidade, sem gás, em garrafas e garrafão",
     accao: "Encomendar",
     href: "/produtos",
     imagem: praia,

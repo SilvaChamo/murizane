@@ -23,7 +23,7 @@ export function Encomenda() {
     return (
       <div role="status" className="mx-auto max-w-2xl rounded-2xl bg-gelo p-6 text-center lg:p-10">
         <h2 className="titulo-pequeno">Encomenda enviada</h2>
-        <p className="descricao mt-1">Recebemos a sua nova encomenda. Entramos em contacto pelo telefone que indicou.</p>
+        <p className="descricao mt-1">Recebemos a sua nova encomenda. Entramos em contacto pelo telefone que indicou</p>
         <Link href="/produtos" className="botao mt-5">Ver produtos</Link>
       </div>
     );
@@ -32,13 +32,13 @@ export function Encomenda() {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl bg-gelo p-6 text-center lg:p-10">
         <h2 className="titulo-pequeno">Falta enviar a mensagem</h2>
-        <p className="descricao mt-1">A encomenda só chega à empresa depois de carregar em «Enviar» no WhatsApp.</p>
+        <p className="descricao mt-1">A encomenda só chega à empresa depois de carregar em «Enviar» no WhatsApp</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <a className="botao" href={envio} target="_blank" rel="noreferrer">Abrir o WhatsApp</a>
           <button type="button" className="botao botao-claro" onClick={() => { esvaziar(); setEnvio(""); }}>Já enviei</button>
           <button type="button" className="botao botao-claro" onClick={() => setEnvio("")}>Alterar</button>
         </div>
-        <p className="descricao mt-4">Sem WhatsApp? Ligue para +258 {empresa.telefones.join(" ou +258 ")}.</p>
+        <p className="descricao mt-4">Sem WhatsApp? Ligue para +258 {empresa.telefones.join(" ou +258 ")}</p>
       </div>
     );
 
@@ -46,7 +46,7 @@ export function Encomenda() {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl bg-gelo p-10 text-center">
         <Icone nome="carrinho" className="mx-auto size-12 text-azul" />
-        <p className="descricao mt-3 mb-5">O carrinho está vazio.</p>
+        <p className="descricao mt-3 mb-5">O carrinho está vazio</p>
         <Link href="/produtos" className="botao">Ver produtos</Link>
       </div>
     );
@@ -148,7 +148,7 @@ export function Encomenda() {
           <button className="botao botao-claro w-full gap-2" value="whatsapp" disabled={aEnviar}>
             <Icone nome="whatsapp" className="size-4" /> Enviar por WhatsApp
           </button>
-          <p className="descricao flex gap-2 font-normal"><Icone nome="camiao" className="mt-0.5 size-5 text-azul" />Transporte grátis para Maputo e Matola.</p>
+          <p className="descricao flex gap-2 font-normal"><Icone nome="camiao" className="mt-0.5 size-5 text-azul" />Transporte grátis para Maputo e Matola</p>
         </div>
       </form>
     </div>

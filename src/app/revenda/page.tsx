@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Seja um revendedor" };
 export default function Revenda() {
   return (
     <>
-      <TopoPagina titulo="Seja um revendedor" texto="Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores." />
+      <TopoPagina titulo="Seja um revendedor" texto="Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores" />
 
       <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_30rem]">
         <section>
@@ -39,7 +39,7 @@ export default function Revenda() {
               ))}
             </tbody>
           </table>
-          <p className="descricao mt-4 flex gap-2"><Icone nome="camiao" className="mt-0.5 size-5 text-azul" />Transporte grátis para Maputo e Matola.</p>
+          <p className="descricao mt-4 flex gap-2"><Icone nome="camiao" className="mt-0.5 size-5 text-azul" />Transporte grátis para Maputo e Matola</p>
         </section>
 
         <section className="overflow-hidden rounded-2xl bg-gelo lg:sticky lg:top-24">

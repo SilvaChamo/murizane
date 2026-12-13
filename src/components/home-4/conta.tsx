@@ -11,9 +11,9 @@ export function Conta() {
   return (
     <>
       <h2 className="titulo-pequeno">Os seus favoritos</h2>
-      {favoritos.length ? <Produtos so={favoritos} /> : <p className="descricao mt-2">Ainda não marcou favoritos. Carregue no coração de um produto.</p>}
+      {favoritos.length ? <Produtos so={favoritos} /> : <p className="descricao mt-2">Ainda não marcou favoritos. Carregue no coração de um produto</p>}
       <h2 className="titulo-pequeno mt-10">O seu carrinho</h2>
-      <p className="descricao mt-2 mb-4">{total ? `Tem ${total} no carrinho.` : "O carrinho está vazio."}</p>
+      <p className="descricao mt-2 mb-4">{total ? `Tem ${total} no carrinho.` : "O carrinho está vazio"}</p>
       <div className="flex flex-wrap gap-3">
         <Link href="/carrinho" className="botao">Ver carrinho</Link>
         <Link href="/produtos" className="botao botao-claro">Ver produtos</Link>
