@@ -3,8 +3,7 @@
 import { Icone } from "@/components/home-4/icone";
 import { empresa } from "@/lib/dados";
 
-// coluna: na barra lateral, um campo por linha e botões a toda a largura, como no carrinho.
-export function FormularioContacto({ assunto = "", dica = "Escreva aqui a sua mensagem", coluna = false }: { assunto?: string; dica?: string; coluna?: boolean }) {
+export function FormularioContacto({ assunto = "", dica = "Escreva aqui a sua mensagem" }: { assunto?: string; dica?: string }) {
   function enviar(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
@@ -15,7 +14,7 @@ export function FormularioContacto({ assunto = "", dica = "Escreva aqui a sua me
   }
 
   return (
-    <form onSubmit={enviar} className={`grid gap-4 text-sm font-bold sm:grid-cols-2 lg:text-base ${coluna ? "sm:*:col-span-2" : "mt-4"}`}>
+    <form onSubmit={enviar} className="mt-4 grid gap-4 text-sm font-bold sm:grid-cols-2 lg:text-base">
       <label>
         Nome
         <input className="campo" name="nome" required autoComplete="name" placeholder="O seu nome" />
@@ -32,7 +31,7 @@ export function FormularioContacto({ assunto = "", dica = "Escreva aqui a sua me
         Mensagem
         <textarea className="campo h-32 py-2" name="mensagem" required placeholder={dica} />
       </label>
-      <div className={`flex flex-wrap gap-3 sm:col-span-2 ${coluna ? "*:w-full" : ""}`}>
+      <div className="flex flex-wrap gap-3 sm:col-span-2">
         <button className="botao gap-2" value="whatsapp">
           <Icone nome="whatsapp" className="size-4" /> Enviar por WhatsApp
         </button>

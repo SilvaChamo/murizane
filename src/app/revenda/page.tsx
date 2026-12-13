@@ -12,7 +12,7 @@ export default function Revenda() {
     <>
       <TopoPagina titulo="Seja um revendedor" texto="Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores." />
 
-      <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_24rem]">
+      <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_30rem]">
         <section>
           <h2 className="titulo">Tamanhos e preços</h2>
           <table className="mt-4 w-full text-left">
@@ -47,8 +47,8 @@ export default function Revenda() {
             <h2 className="titulo-pequeno">Torne-se parceiro</h2>
             <p className="descricao text-white/80">Diga-nos quem é e o que precisa</p>
           </div>
-          <div className="p-6">
-            <FormularioContacto assunto="Quero ser revendedor" dica="Diga-nos o nome do negócio, a zona e as quantidades" coluna />
+          <div className="px-6 pt-2 pb-6">
+            <FormularioContacto assunto="Quero ser revendedor" dica="Diga-nos o nome do negócio, a zona e as quantidades" />
           </div>
         </section>
       </div>
