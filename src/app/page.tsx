@@ -16,7 +16,7 @@ function Cabeca({ titulo, ligacao }: { titulo: string; ligacao?: string }) {
         <h2 className="titulo">{titulo}</h2>
       </div>
       {ligacao && (
-        <Link href="/produtos" className="flex items-center gap-2 pb-1 text-sm font-bold hover:text-azul">
+        <Link href="/produtos" className="flex items-center gap-2 pb-1 text-sm font-bold hover:text-azul sm:text-base">
           {ligacao} <Icone nome="seta" className="size-4" />
         </Link>
       )}
@@ -33,27 +33,30 @@ const vantagens = [
 
 export default function Inicio() {
   return (
-    <div className="home-4 botoes-grandes">
+    <div className="home-4">
       <Banner />
 
-      <section className="pagina pt-10">
+      <section className="pagina py-10">
         <Cabeca titulo="Os nossos produtos" ligacao="Ver produtos" />
         <Produtos />
       </section>
 
-      <section className="pagina pt-10 pb-[100px]">
-        <div className="relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-r from-[#d4e7f1] via-gelo to-white md:min-h-72 md:flex-row">
-          <div className="relative flex flex-col justify-center p-6 md:w-1/2 lg:p-10">
-            <p className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold sm:text-sm">Entrega sem custo</p>
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-              Transporte <span className="text-azul">grátis</span>
-            </h2>
-            <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório.</p>
-            <Link href="/produtos" className="botao mt-5 w-fit gap-2 bg-marinho hover:bg-azul">
-              Fazer encomenda <Icone nome="seta" className="size-4" />
-            </Link>
+      {/* A margem de cima vem da secção anterior: fica igual à de baixo. */}
+      <section className="pb-10">
+        <div className="pagina">
+          <div className="relative flex flex-col overflow-hidden rounded-2xl bg-gelo md:min-h-72 md:flex-row">
+            <div className="relative flex flex-col justify-center p-6 md:w-1/2 lg:p-10">
+              <p className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold sm:text-sm">Entrega sem custo</p>
+              <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+                Transporte <span className="text-azul">grátis</span>
+              </h2>
+              <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório.</p>
+              <Link href="/produtos" className="botao mt-5 w-fit gap-2 bg-marinho hover:bg-azul">
+                Fazer encomenda <Icone nome="seta" className="size-4" />
+              </Link>
+            </div>
+            <SlideTransporte />
           </div>
-          <SlideTransporte />
         </div>
       </section>
 

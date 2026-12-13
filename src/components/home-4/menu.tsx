@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Icone } from "@/components/home-4/icone";
 import { useCarrinho } from "@/lib/carrinho";
 import { paginas, produtos } from "@/lib/dados";
@@ -52,7 +53,7 @@ function Pesquisa() {
         placeholder="Procurar produtos…"
         tabIndex={aberta ? 0 : -1}
         onInput={(e) => e.currentTarget.setCustomValidity("")}
-        className={`absolute h-10 rounded-full border border-linha bg-gelo text-sm transition-[width,opacity] duration-300 [&::-webkit-calendar-picker-indicator]:hidden! max-sm:inset-x-4 max-sm:top-[4.75rem] max-sm:px-4 sm:top-0 sm:right-0 ${aberta ? "opacity-100 sm:w-72 sm:pr-11 sm:pl-4" : "pointer-events-none opacity-0 sm:w-10"}`}
+        className={`absolute h-10 rounded-full border border-linha bg-gelo text-sm duration-500 ease-in-out [&::-webkit-calendar-picker-indicator]:hidden! max-sm:inset-x-4 max-sm:top-full max-sm:mt-1 max-sm:px-4 sm:top-0 sm:right-0 sm:w-64 sm:pr-11 sm:pl-4 lg:max-xl:top-[3.75rem] ${aberta ? "visible transition-[clip-path] [clip-path:inset(0_0_0_0_round_9999px)]" : "invisible transition-[clip-path,visibility] [clip-path:inset(0_0_0_100%_round_9999px)]"}`}
       />
       <button
         type="submit"
@@ -62,11 +63,12 @@ function Pesquisa() {
         onClick={(e) => {
           if (aberta && campo.current?.value) return;
           e.preventDefault();
-          setAberta(!aberta);
+          // O campo tem de estar visível antes de receber o cursor.
+          flushSync(() => setAberta(!aberta));
           if (aberta) campo.current?.blur();
           else campo.current?.focus();
         }}
-        className="relative grid size-10 cursor-pointer place-items-center rounded-full hover:bg-gelo"
+        className={`relative grid size-10 cursor-pointer place-items-center rounded-full ${aberta ? "" : "hover:bg-gelo"}`}
       >
         <Icone nome="pesquisa" className="size-6" />
       </button>
@@ -77,21 +79,35 @@ function Pesquisa() {
 export function MenuHome4() {
   const total = Object.values(useCarrinho()).reduce((a, b) => a + b, 0);
   const caminho = usePathname();
+  const [fixa, setFixa] = useState(false);
+
+  // A barra sai com a página e só depois desce, presa ao topo; volta ao sítio quando lá se chega outra vez.
+  useEffect(() => {
+    const ver = () => setFixa((antes) => scrollY > 220 || (scrollY > 40 && antes));
+    const primeira = requestAnimationFrame(ver);
+    addEventListener("scroll", ver, { passive: true });
+    return () => {
+      cancelAnimationFrame(primeira);
+      removeEventListener("scroll", ver);
+    };
+  }, []);
 
   return (
-    <header className="home-4 sticky top-0 z-30 border-b border-linha bg-white">
+    // A caixa guarda o lugar da barra, para a página não saltar quando ela se prende.
+    <div className="relative z-30 h-[calc(4.5rem+1px)]">
+    <header className={`home-4 border-b border-linha bg-white ${fixa ? "fixed inset-x-0 top-0 animate-[descer_350ms_ease-out] shadow-[0_6px_18px_rgb(11_47_107/0.16)]" : "relative"}`}>
       <datalist id="produtos-home-4">
         {produtos.map((p) => (
           <option key={p.id} value={p.nome} />
         ))}
       </datalist>
-      <div className="pagina relative flex h-[4.5rem] items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <div className={`${fixa ? "h-[3.75rem]" : "h-[4.5rem]"} pagina relative flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]`}>
         <Link href="/" aria-label="Início" className="justify-self-start">
-          <Image src="/logo.png" alt="Murizane — água mineral pura" width={392} height={227} className="h-12 w-auto" loading="eager" />
+          <Image src="/logo.png" alt="Murizane — água mineral pura" width={392} height={227} className={`w-auto ${fixa ? "h-11" : "h-12 min-[360px]:h-14"}`} loading="eager" />
         </Link>
-        <nav aria-label="Principal" className="hidden items-center gap-6 text-[15px] font-semibold lg:flex xl:gap-8 xl:text-base">
+        <nav aria-label="Principal" className="hidden items-center gap-6 text-[16.5px] font-semibold lg:flex xl:gap-8 xl:text-[17.5px]">
           {paginas.map((p) => (
-            <Link key={p.href} href={p.href} className={`border-b-2 py-1 hover:text-azul ${p.href === caminho ? "border-azul text-azul" : "border-transparent"}`}>
+            <Link key={p.href} href={p.href} className={`relative py-1.5 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-azul after:transition-transform after:duration-300 hover:text-azul hover:after:scale-x-100 focus-visible:after:scale-x-100 ${p.href === caminho ? "text-azul after:scale-x-100" : "after:scale-x-0"}`}>
               {p.nome}
             </Link>
           ))}
@@ -105,7 +121,7 @@ export function MenuHome4() {
             <Icone nome="carrinho" className="size-6" />
             <span className="absolute top-0 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-azul px-1 text-[11px] font-bold text-white">{total}</span>
           </Link>
-          <button type="button" popoverTarget="menu-home-4" className="botao botao-claro h-10 lg:hidden">Menu</button>
+          <button type="button" popoverTarget="menu-home-4" className="botao botao-claro lg:hidden">Menu</button>
         </div>
       </div>
       <nav id="menu-home-4" popover="auto" aria-label="Menu" className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[80svh] w-full overflow-y-auto border-t border-linha bg-white p-0 text-marinho shadow-lg backdrop:bg-marinho/40">
@@ -116,5 +132,6 @@ export function MenuHome4() {
         ))}
       </nav>
     </header>
+    </div>
   );
 }

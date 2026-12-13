@@ -21,7 +21,7 @@ export default function Sobre() {
     <>
       <TopoPagina titulo="Sobre nós" texto="Água é vida. Por isso mantemo-la em condições de ser comprada a um preço acessível." />
 
-      <section className="pagina grid items-center gap-10 pb-14 lg:grid-cols-2 lg:gap-16">
+      <section className="pagina grid items-center gap-10 pb-14 lg:grid-cols-2 lg:items-stretch lg:gap-16">
         <div>
           <h2 className="titulo">O que fazemos</h2>
           <p className="descricao mt-2">A {empresa.proprietaria} faz a captação e a comercialização da Água Mineral Murizane, suave, agradável e muito acessível no mercado.</p>
@@ -39,7 +39,10 @@ export default function Sobre() {
             ))}
           </ul>
         </div>
-        <Image src="/fotos/modelo.webp" alt="Jovem com uma garrafa de Água Murizane" width={555} height={330} className="h-auto w-full rounded-3xl" />
+        {/* No computador a fotografia tem a altura do texto ao lado. */}
+        <div className="relative">
+          <Image src="/fotos/modelo.webp" alt="Jovem com uma garrafa de Água Murizane" width={555} height={330} className="h-auto w-full rounded-2xl lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-[55%_center]" />
+        </div>
       </section>
 
       <section className="relative overflow-hidden bg-marinho text-white">

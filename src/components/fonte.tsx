@@ -24,7 +24,7 @@ export function DaFonteAMesa() {
       // Todos com a altura do maior, para largarem ao mesmo tempo.
       const alto = Math.max(...itens.map((item) => (item.lastElementChild as HTMLElement).offsetHeight));
       itens.forEach((item) => (item.style.minHeight = `${alto}px`));
-      const topo = document.querySelector("header")?.offsetHeight ?? 65; // o cabeçalho preso
+      const topo = 61; // altura da barra de menu já presa
       const coluna = b.firstElementChild as HTMLElement;
       const baralho = alto + (itens.length - 1) * 10;
       const preso = innerWidth >= 768 && Math.max(coluna.offsetHeight, baralho) + 150 <= innerHeight - topo;
@@ -49,7 +49,7 @@ export function DaFonteAMesa() {
         <Image src={escritorio} alt="" fill sizes="(max-width: 767px) 1900px, 100vw" className="object-cover opacity-20" />
       </div>
       <div ref={bloco} className="pagina grid gap-10 max-md:gap-[100px] md:grid-cols-[2fr_3fr] lg:grid-cols-[minmax(0,1fr)_37rem] min-[75rem]:grid-cols-[min-content_37rem] min-[75rem]:justify-center">
-        <div className="md:sticky md:top-20 md:self-start">
+        <div className="md:sticky md:top-[4.25rem] md:self-start">
           <p className="font-titulo text-7xl leading-none font-extrabold sm:text-8xl">68 m</p>
           <h2 className="titulo mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] min-[75rem]:whitespace-nowrap xl:text-[2.875rem]">Da fonte até à sua mesa</h2>
           <p className="texto lg:text-lg">É a profundidade do aquífero de onde vem a Água Murizane. Daí até si são seis passos.</p>
@@ -60,23 +60,23 @@ export function DaFonteAMesa() {
             <div aria-hidden="true" className="absolute -top-[84px] -bottom-[100vh] left-[22px] w-2.5 -translate-x-1/2 rounded-full bg-gradient-to-r from-slate-400 via-white to-slate-400 md:-top-[100vh]" />
             <ol className="relative flex flex-col gap-3">
               {passos.map(([nome, descricao], i) => (
-                <li key={nome} className="sticky top-20 flex items-center gap-5">
+                <li key={nome} className="sticky top-[4.25rem] flex items-center gap-5">
                   {/* Moldura azul com o painel branco dentro; a aba da esquerda abraça a haste. */}
-                  <div className="relative w-full max-w-[37rem] self-stretch rounded-xl bg-gradient-to-r from-marinho to-agua py-2.5 pr-5 pl-3 before:pointer-events-none before:absolute before:inset-y-0 before:right-0 before:left-14 before:rounded-xl before:shadow-[0_-3px_10px_rgb(11_47_107/0.15),0_10px_18px_rgb(11_47_107/0.18)]">
+                  <div className="relative w-full max-w-[37rem] self-stretch rounded-xl bg-gradient-to-r from-marinho to-agua py-2.5 pr-5 pl-3 before:pointer-events-none before:absolute before:inset-0 before:rounded-xl before:shadow-[0_-4px_9px_rgb(4_18_48/0.55),0_10px_18px_rgb(11_47_107/0.18)]">
                     <div className="relative flex h-full items-center gap-3 rounded bg-white py-2.5 pr-3 pl-10 text-marinho shadow-[0_2px_8px_rgb(0_0_0/0.2)] lg:gap-4 lg:pr-4 lg:pl-12">
                       <div className="flex shrink-0 flex-col items-center self-stretch justify-center border-r border-marinho/20 pr-3 lg:pr-5">
                         <span className="font-titulo text-3xl leading-none font-extrabold lg:text-4xl">0{i + 1}</span>
                         <span className="text-xs font-bold lg:text-sm">Passo</span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-lg leading-tight! font-bold text-azul sm:text-xl lg:text-2xl">{nome}</h3>
-                        <p className="descricao mt-0.5 leading-snug text-marinho/80">{descricao}</p>
+                        <h3 className="titulo-pequeno text-azul">{nome}</h3>
+                        <p className="descricao mt-0.5 text-marinho/80">{descricao}</p>
                       </div>
                       <Icone nome={icones[i]} className="hidden size-9 text-azul lg:block" />
                     </div>
                     {/* Troço da barra metálica: por cima da moldura do cartão e por baixo do cartãozinho. */}
                     <span aria-hidden="true" className="absolute inset-y-0 left-[17px] w-2.5 bg-gradient-to-r from-slate-400 via-white to-slate-400" />
-                    <span aria-hidden="true" className="absolute top-0 bottom-2.5 left-2 w-7 rounded-sm bg-[linear-gradient(90deg,var(--color-azul),var(--color-agua)_40%,var(--color-agua)_60%,var(--color-azul))]" />
+                    <span aria-hidden="true" className="absolute top-0 bottom-2.5 left-2 w-7 rounded-sm border-t border-white/25 bg-[linear-gradient(90deg,var(--color-azul),var(--color-agua)_40%,var(--color-agua)_60%,var(--color-azul))]" />
                   </div>
                 </li>
               ))}

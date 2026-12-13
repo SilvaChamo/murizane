@@ -6,6 +6,7 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 // As fotos editam-se nas pastas da empresa, ao lado do projecto; o site usa a cópia em src/fotos.
 const fotos = {
   "Produtos/Maquina.webp": "escritorio.webp",
+  "Produtos/MaquinaII.webp": "dispensador.webp",
   "IMG/Em casa.jpg": "em-casa.jpg",
   "IMG/Filtragem.webp": "fabrica.webp",
   "BG/bg1.webp": "fundo-mar.webp",

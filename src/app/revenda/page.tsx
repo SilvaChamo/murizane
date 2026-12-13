@@ -12,7 +12,7 @@ export default function Revenda() {
     <>
       <TopoPagina titulo="Seja um revendedor" texto="Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores." />
 
-      <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_32rem]">
+      <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_24rem]">
         <section>
           <h2 className="titulo">Tamanhos e preços</h2>
           <table className="mt-4 w-full text-left">
@@ -27,7 +27,7 @@ export default function Revenda() {
                 <tr key={p.id} className="even:bg-gelo">
                   <td className="p-3">
                     <div className="flex items-center gap-3">
-                      <Image src={p.imagem} alt="" sizes="64px" className="size-16 rounded-xl object-cover" />
+                      <Image src={p.imagem} alt="" sizes="64px" className={`size-16 rounded-xl ${p.retrato ? "object-contain" : "object-cover"}`} />
                       <div>
                         <span className="block text-[15px] font-bold lg:text-base">{p.nome}</span>
                         {p.venda === "garrafa" ? "À garrafa" : p.embalagem}
@@ -42,9 +42,14 @@ export default function Revenda() {
           <p className="descricao mt-4 flex gap-2"><Icone nome="camiao" className="mt-0.5 size-5 text-azul" />Transporte grátis para Maputo e Matola.</p>
         </section>
 
-        <section className="rounded-3xl bg-gelo p-6 lg:sticky lg:top-24 lg:p-8">
-          <h2 className="titulo-pequeno">Torne-se parceiro</h2>
-          <FormularioContacto assunto="Quero ser revendedor" dica="Diga-nos o nome do negócio, a zona e as quantidades" />
+        <section className="overflow-hidden rounded-2xl bg-gelo lg:sticky lg:top-24">
+          <div className="flex min-h-[5.25rem] flex-col justify-center bg-marinho px-6 py-4 text-white">
+            <h2 className="titulo-pequeno">Torne-se parceiro</h2>
+            <p className="descricao text-white/80">Diga-nos quem é e o que precisa</p>
+          </div>
+          <div className="p-6">
+            <FormularioContacto assunto="Quero ser revendedor" dica="Diga-nos o nome do negócio, a zona e as quantidades" coluna />
+          </div>
         </section>
       </div>
     </>

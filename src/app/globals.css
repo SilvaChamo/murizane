@@ -30,10 +30,7 @@ h3 {
     @apply mx-auto w-full max-w-[calc(1280px+2rem)] px-4;
   }
   .botao {
-    @apply inline-flex h-8 cursor-pointer items-center justify-center rounded-full bg-azul px-4 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-marinho;
-  }
-  .botoes-grandes .botao {
-    @apply h-11 px-6;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-azul px-6 text-[15px] font-bold whitespace-nowrap text-white transition-colors hover:bg-marinho;
   }
   .botao-claro {
     @apply bg-white text-azul ring-1 ring-linha ring-inset hover:bg-gelo hover:text-marinho;
@@ -46,10 +43,10 @@ h3 {
   }
   /* Títulos pequenos (cartões, itens, perguntas) e descrições: tamanho cheio no computador, menor nos ecrãs pequenos. */
   .titulo-pequeno {
-    @apply text-lg leading-snug font-bold sm:text-xl lg:text-2xl;
+    @apply font-titulo text-lg leading-tight font-bold sm:text-xl lg:text-2xl;
   }
   .descricao {
-    @apply text-sm leading-normal sm:text-[15px] lg:text-base;
+    @apply text-sm leading-snug sm:text-[15px] lg:text-base;
   }
   .campo {
     @apply mt-1 h-10 w-full rounded-lg border border-linha bg-white px-3 text-base font-normal;
@@ -105,6 +102,13 @@ h3 {
 
 .entra > :nth-child(3) {
   animation-delay: 0.5s;
+}
+
+/* A barra de menu, depois de sair com a página, volta a descer já presa ao topo. */
+@keyframes descer {
+  from {
+    transform: translateY(-100%);
+  }
 }
 
 @keyframes subir {
