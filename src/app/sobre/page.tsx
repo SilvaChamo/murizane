@@ -102,7 +102,7 @@ export default function Sobre() {
         <blockquote className="pagina relative py-14 text-center [text-shadow:0_1px_8px_rgb(7_29_69/0.8)] lg:py-20">
           <Icone nome="gota" className="mx-auto size-18 stroke-1" />
           <p className="mx-auto max-w-3xl font-titulo text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">A diferença está na qualidade.</p>
-          <p className="whitespace-pre-line text-base lg:text-lg">{"Beba água com qualidade,\npara o bem da sua saúde"}</p>
+          <p className="mx-auto max-w-2xl text-base text-balance lg:text-lg">Beba água com qualidade, para o bem da sua saúde e da sua família, vinda de um aquífero a 68 metros de profundidade e engarrafada com higiene</p>
         </blockquote>
       </section>
 
