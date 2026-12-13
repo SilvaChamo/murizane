@@ -99,10 +99,10 @@ export default function Sobre() {
 
       <section className="relative overflow-hidden bg-marinho text-white">
         <Image src={mar} alt="" fill sizes="100vw" className="object-cover opacity-60" />
-        <blockquote className="pagina relative py-10 text-center [text-shadow:0_1px_8px_rgb(7_29_69/0.8)] lg:py-14">
+        <blockquote className="pagina relative py-14 text-center [text-shadow:0_1px_8px_rgb(7_29_69/0.8)] lg:py-20">
           <Icone nome="gota" className="mx-auto size-18 stroke-1" />
           <p className="mx-auto max-w-3xl font-titulo text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">A diferença está na qualidade.</p>
-          <p className="text-base lg:text-lg">Beba água com qualidade, para o bem da sua saúde.</p>
+          <p className="whitespace-pre-line text-base lg:text-lg">{"Beba água com qualidade,\npara o bem da sua saúde"}</p>
         </blockquote>
       </section>
 
