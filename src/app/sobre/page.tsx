@@ -29,7 +29,7 @@ const zonas = ["Matola", "Cidade de Maputo", "Província de Maputo", "Xai-Xai"];
 export default function Sobre() {
   return (
     <>
-      <TopoPagina titulo="Sobre nós" texto="Água é vida. Por isso mantemo-la em condições de ser comprada a um preço acessível." />
+      <TopoPagina titulo="Sobre nós" texto={"Água é vida. Por isso mantemo-la em condições de ser\ncomprada a um preço acessível"} />
 
       <section className="pagina grid items-center gap-10 pb-10 lg:grid-cols-2 lg:gap-16">
         <div>
@@ -100,6 +100,7 @@ export default function Sobre() {
       <section className="relative overflow-hidden bg-marinho text-white">
         <Image src={mar} alt="" fill sizes="100vw" className="object-cover opacity-60" />
         <blockquote className="pagina relative py-20 text-center [text-shadow:0_1px_8px_rgb(7_29_69/0.8)] lg:py-28">
+          <Icone nome="gota" className="mx-auto mb-3 size-18 stroke-1" />
           <p className="mx-auto max-w-3xl font-titulo text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">A diferença está na qualidade.</p>
           <p className="mt-3 text-base lg:text-lg">Beba água com qualidade, para o bem da sua saúde.</p>
         </blockquote>
