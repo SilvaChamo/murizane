@@ -7,7 +7,7 @@ export function TopoPagina({ titulo, texto }: { titulo: string; texto: string })
       <Image src={fabrica} alt="" fill sizes="100vw" className="object-cover object-[center_60%]" loading="eager" />
       <div className="absolute inset-0 bg-[#071d45]/70" />
       <div className="pagina relative text-center">
-        <h1 className="titulo text-4xl sm:text-[44px] md:text-[56px]">{titulo}</h1>
+        <h1 className="titulo text-[40px] sm:text-[52px] md:text-[64px]">{titulo}</h1>
         <p className="descricao mx-auto max-w-3xl whitespace-pre-line text-[15px] sm:text-base lg:text-lg">{texto}</p>
       </div>
     </div>
