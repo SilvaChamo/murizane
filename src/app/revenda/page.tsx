@@ -14,7 +14,7 @@ export default function Revenda() {
 
       <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_30rem]">
         <section>
-          <h2 className="titulo">Tamanhos e preços</h2>
+          <h2 className="titulo">Tamanhos e <span className="text-azul">preços</span></h2>
           <table className="mt-4 w-full text-left">
             <thead>
               <tr className="border-b border-linha text-base lg:text-lg">

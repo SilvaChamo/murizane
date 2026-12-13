@@ -48,11 +48,11 @@ export function DaFonteAMesa() {
       <div className="fixed inset-0 -z-10">
         <Image src={escritorio} alt="" fill sizes="(max-width: 767px) 1900px, 100vw" className="object-cover opacity-20" />
       </div>
-      <div ref={bloco} className="pagina grid gap-10 max-md:gap-[100px] md:grid-cols-[2fr_3fr] lg:grid-cols-[minmax(0,1fr)_37rem] min-[75rem]:grid-cols-[min-content_37rem] min-[75rem]:justify-center">
+      <div ref={bloco} className="pagina grid gap-10 max-md:gap-[100px] md:grid-cols-[2fr_3fr] lg:grid-cols-[minmax(0,1fr)_37rem] xl:grid-cols-[min-content_37rem] xl:justify-center">
         <div className="md:sticky md:top-[4.25rem] md:self-start">
           <p className="font-titulo text-7xl leading-none font-extrabold sm:text-8xl">68 m</p>
-          <h2 className="titulo mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] min-[75rem]:whitespace-nowrap xl:text-[2.875rem]">Da fonte até à sua mesa</h2>
-          <p className="texto lg:text-lg">É a profundidade do aquífero de onde vem a Água Murizane. Daí até si são seis passos</p>
+          <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px] leading-[1.1] xl:whitespace-nowrap">Da fonte até à sua <span className="text-azul">mesa</span></h2>
+          <p className="texto mt-0 lg:text-lg">É a profundidade do aquífero de onde vem a Água Murizane. Daí até si são seis passos</p>
         </div>
         <div>
           <div ref={linha} className="relative">

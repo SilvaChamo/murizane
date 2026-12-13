@@ -37,7 +37,7 @@ export default function Contactos() {
 
       <div className="pagina grid gap-6 py-10 lg:grid-cols-2">
         <section className="rounded-2xl bg-gelo p-6 lg:p-8">
-          <h2 className="titulo">Escreva para nós</h2>
+          <h2 className="titulo">Escreva para <span className="text-azul">nós</span></h2>
           <FormularioContacto />
         </section>
         <iframe title="Mapa: Fomento, Matola" src="https://maps.google.com/maps?q=Fomento%2C%20Matola&z=14&output=embed" className="size-full min-h-96 rounded-2xl border border-linha" loading="lazy" />

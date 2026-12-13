@@ -34,7 +34,7 @@ export default function Sobre() {
       <section className="pagina grid items-center gap-10 pb-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="text-xs font-bold tracking-wide text-azul uppercase sm:text-sm">Água Murizane</p>
-          <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">Quem somos</h2>
+          <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">Quem <span className="text-azul">somos</span></h2>
           <p className="descricao mt-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">A Murizane nasceu na Matola com uma ideia simples: pôr na mesa das famílias uma água mineral de confiança, a um preço que se pode pagar todos os dias. Vem de um aquífero a 68 metros de profundidade, onde a terra a guarda longe de óleos e impurezas, e chega à garrafa com a suavidade da origem</p>
           <p className="descricao mt-3 text-[15px] leading-relaxed sm:text-base lg:text-lg">Há valores de que não abrimos mão: a mesma qualidade em cada garrafa, higiene do enchimento à tampa, honestidade no preço e palavra cumprida nas entregas. E o mesmo respeito por todos os clientes, seja uma família, um escritório ou uma mercearia</p>
         </div>
@@ -74,7 +74,7 @@ export default function Sobre() {
       <section className="bg-gray-100">
         <div className="pagina grid items-center gap-10 py-14 lg:grid-cols-2 lg:items-stretch lg:gap-16">
           <div>
-            <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">O que fazemos</h2>
+            <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">O que <span className="text-azul">fazemos</span></h2>
             <p className="descricao mt-2">A {empresa.proprietaria} faz a captação e a comercialização da Água Mineral Murizane, suave, agradável e muito acessível no mercado</p>
             <ul className="mt-6 divide-y divide-linha border-y border-linha">
               {cuidados.map((c) => (
@@ -101,13 +101,13 @@ export default function Sobre() {
         <Image src={mar} alt="" fill sizes="100vw" className="object-cover opacity-60" />
         <blockquote className="pagina relative py-14 text-center [text-shadow:0_1px_8px_rgb(7_29_69/0.8)] lg:py-20">
           <Icone nome="gota" className="mx-auto size-18 stroke-1" />
-          <p className="titulo mx-auto max-w-4xl font-titulo text-[28px] sm:text-[44px] md:text-[56px]">A diferença está na qualidade</p>
+          <p className="titulo mx-auto max-w-4xl font-titulo text-[28px] sm:text-[44px] md:text-[56px]">A diferença está na <span className="text-[#7fd4f5]">qualidade</span></p>
           <p className="mx-auto max-w-2xl text-base lg:text-lg">Beba água com qualidade, para o bem da sua saúde e da sua família, vinda <br className="hidden sm:block" />de um aquífero a 68 metros de profundidade</p>
         </blockquote>
       </section>
 
       <section className="pagina py-14 text-center lg:py-20">
-        <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px]">Onde levamos a água</h2>
+        <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px]">Onde levamos a <span className="text-azul">água</span></h2>
         <p className="descricao mt-2 flex justify-center gap-2"><Icone nome="local" className="mt-0.5 size-5 text-azul" />{empresa.morada}</p>
         <div className="relative mt-10">
           {/* A linha do percurso: ao alto no telemóvel, deitada a partir do tablet. */}

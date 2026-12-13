@@ -5,6 +5,7 @@ import { Icone } from "@/components/home-4/icone";
 import { Momentos } from "@/components/home-4/momentos";
 import { Newsletter } from "@/components/home-4/newsletter";
 import { Produtos } from "@/components/home-4/produtos";
+import { DuasCores } from "@/components/topo-pagina";
 import { SlideTransporte } from "@/components/home-4/slide-transporte";
 import { empresa } from "@/lib/dados";
 
@@ -13,7 +14,7 @@ function Cabeca({ titulo, ligacao }: { titulo: string; ligacao?: string }) {
     <div className="flex items-end justify-between gap-3">
       <div>
         <span className="mb-2 block h-1 w-8 rounded-full bg-azul" />
-        <h2 className="titulo">{titulo}</h2>
+        <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px]"><DuasCores texto={titulo} /></h2>
       </div>
       {ligacao && (
         <Link href="/produtos" className="flex items-center gap-2 pb-1 text-sm font-bold hover:text-azul sm:text-base">
@@ -47,7 +48,7 @@ export default function Inicio() {
           <div className="relative flex flex-col overflow-hidden rounded-2xl bg-gelo md:min-h-72 md:flex-row">
             <div className="relative flex flex-col justify-center p-6 md:w-1/2 lg:p-10">
               <p className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold sm:text-sm">Entrega sem custo</p>
-              <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+              <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px] mt-3">
                 Transporte <span className="text-azul">grátis</span>
               </h2>
               <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório</p>
