@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FormularioContacto } from "@/components/formulario-contacto";
 import { Icone } from "@/components/home-4/icone";
-import { TopoPagina, Traco } from "@/components/topo-pagina";
+import { TopoPagina } from "@/components/topo-pagina";
 import { empresa } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Contactos" };
@@ -36,10 +36,14 @@ export default function Contactos() {
       </ul>
 
       <div className="pagina grid gap-6 py-10 lg:grid-cols-2">
-        <section className="rounded-2xl bg-gelo p-6 lg:p-8">
-          <Traco />
-          <h2 className="titulo">Escreva para <span className="text-azul">nós</span></h2>
-          <FormularioContacto />
+        <section className="overflow-hidden rounded-2xl bg-gelo">
+          <div className="flex min-h-[5.25rem] flex-col justify-center bg-marinho px-6 py-4 text-white lg:px-8">
+            <h2 className="titulo">Escreva para nós</h2>
+            <p className="descricao text-white/80">Envie a sua mensagem por WhatsApp ou por e-mail</p>
+          </div>
+          <div className="px-6 pt-2 pb-6 lg:px-8">
+            <FormularioContacto />
+          </div>
         </section>
         <iframe title="Mapa: Fomento, Matola" src="https://maps.google.com/maps?q=Fomento%2C%20Matola&z=14&output=embed" className="size-full min-h-96 rounded-2xl border border-linha" loading="lazy" />
       </div>
