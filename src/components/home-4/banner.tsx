@@ -134,7 +134,7 @@ export function Banner() {
             <div className="mt-4 flex items-center">
               {slides.map((s, i) => (
                 <button key={s.alt} type="button" aria-label={`Mostrar: ${s.titulo.join(" ")}`} aria-current={i === actual} className="flex h-8 cursor-pointer items-center px-1" onClick={() => setActual(i)}>
-                  <span className={`block h-2 rounded-full transition-all duration-300 ${i === actual ? "w-6" : "w-2 opacity-40"} bg-azul ${escuro ? "lg:bg-white" : ""}`} />
+                  <span className={`block h-3 rounded-full transition-all duration-300 ${i === actual ? "w-9" : "w-3 opacity-40"} bg-azul ${escuro ? "lg:bg-white" : ""}`} />
                 </button>
               ))}
             </div>
