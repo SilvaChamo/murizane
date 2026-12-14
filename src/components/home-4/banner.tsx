@@ -13,11 +13,11 @@ import praia from "@/fotos/hero-praia.webp";
 // Os títulos seguem os cartazes da pasta Hero/referencia.
 const slides = [
   {
-    etiqueta: "Lucro que cresce",
-    titulo: ["Seja um revendedor", "Murizane"],
-    texto: "Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores",
-    accao: "Torne-se parceiro",
-    href: "/revenda",
+    etiqueta: "Água pura todos os dias",
+    titulo: ["Beba água da fonte", "Murizane"],
+    texto: "68 metros de profundidade, análises de laboratório e transporte grátis em Maputo e Matola",
+    accao: "Ver produtos",
+    href: "/produtos",
     imagem: ondas,
     // Um pouco para a direita, para as garrafas não ficarem em cima do texto.
     afastada: true,
