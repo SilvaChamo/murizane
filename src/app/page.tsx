@@ -6,15 +6,16 @@ import { Momentos } from "@/components/home-4/momentos";
 import { Newsletter } from "@/components/home-4/newsletter";
 import { Produtos } from "@/components/home-4/produtos";
 import { DuasCores, Traco } from "@/components/topo-pagina";
+import { ZoomNoScroll } from "@/components/zoom-no-scroll";
 import { SlideTransporte } from "@/components/home-4/slide-transporte";
 import { empresa } from "@/lib/dados";
 
 function Cabeca({ titulo, ligacao, descricao }: { titulo: string; ligacao?: string; descricao?: string }) {
   return (
-    <div className="flex items-end justify-between gap-3">
+    <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
       <div>
         <Traco />
-        <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px]"><DuasCores texto={titulo} /></h2>
+        <h2 className="titulo text-[25px] sm:text-[41px] md:text-[53px]"><DuasCores texto={titulo} /></h2>
         {descricao && <p className="descricao text-[15px] sm:text-base lg:text-lg">{descricao}</p>}
       </div>
       {ligacao && (
@@ -44,21 +45,23 @@ export default function Inicio() {
       </section>
 
       {/* A margem de cima vem da secção anterior: fica igual à de baixo. */}
-      <section className="pb-10">
+      <section className="overflow-x-clip pb-10">
         <div className="pagina">
-          <div className="relative flex flex-col overflow-hidden rounded-2xl bg-gelo md:min-h-72 md:flex-row">
-            <div className="relative flex flex-col justify-center p-6 md:w-1/2 lg:p-10">
-              <p className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold sm:text-sm">Entrega sem custo</p>
-              <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px] mt-3">
-                Transporte <span className="text-azul">grátis</span>
-              </h2>
-              <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório</p>
-              <Link href="/produtos" className="botao mt-5 w-fit gap-2 bg-marinho hover:bg-azul">
-                Fazer encomenda <Icone nome="seta" className="size-4" />
-              </Link>
+          <ZoomNoScroll>
+            <div className="relative flex flex-col overflow-hidden rounded-2xl bg-gelo md:min-h-72 md:flex-row">
+              <div className="relative flex flex-col justify-center p-6 md:w-1/2 lg:p-10">
+                <p className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold sm:text-sm">Entrega sem custo</p>
+                <h2 className="titulo text-[25px] sm:text-[41px] md:text-[53px] mt-3">
+                  Transporte <span className="text-azul">grátis</span>
+                </h2>
+                <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório</p>
+                <Link href="/produtos" className="botao mt-5 w-fit gap-2 bg-marinho hover:bg-azul">
+                  Fazer encomenda <Icone nome="seta" className="size-4" />
+                </Link>
+              </div>
+              <SlideTransporte />
             </div>
-            <SlideTransporte />
-          </div>
+          </ZoomNoScroll>
         </div>
       </section>
 
@@ -70,7 +73,7 @@ export default function Inicio() {
       </section>
 
       <section aria-label="Vantagens" className="pagina py-8">
-        <ul className="grid grid-cols-2 gap-y-6 lg:grid-cols-4 lg:divide-x lg:divide-linha">
+        <ul className="grid gap-y-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-linha">
           {vantagens.map((v) => (
             <li key={v.titulo} className="flex items-center gap-3 lg:justify-center">
               <Icone nome={v.icone} className="size-8" />
