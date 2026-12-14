@@ -72,13 +72,14 @@ export function Encomenda() {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
       {/* As duas colunas fixam: a mais curta fica parada enquanto a outra sobe. */}
-      <div className="lg:sticky lg:top-24">
-        <table className="w-full text-left">
+      <div className="min-w-0 lg:sticky lg:top-24">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-left">
           <thead>
             <tr className="border-b border-linha text-base lg:text-lg">
               <th className="p-3 lg:h-[5.25rem]">Produto</th>
               <th className="p-3 text-center">Quantidade</th>
-              <th className="p-3 text-right max-sm:hidden">Subtotal</th>
+              <th className="p-3 text-right">Subtotal</th>
             </tr>
           </thead>
           <tbody className="descricao">
@@ -86,12 +87,11 @@ export function Encomenda() {
               <tr key={p.id} className="even:bg-gelo">
                 <td className="p-3">
                   <div className="flex items-center gap-3">
-                    <Image src={p.imagem} alt="" sizes="80px" className={`size-20 rounded-xl max-sm:hidden ${p.retrato ? "object-contain" : "object-cover"}`} />
+                    <Image src={p.imagem} alt="" sizes="80px" className={`size-20 rounded-xl ${p.retrato ? "object-contain" : "object-cover"}`} />
                     <div className="text-[13px]">
                       <span className="block text-[15px] font-bold lg:text-base">{p.nome}</span>
                       <span className="block">{p.venda === "garrafa" ? "À garrafa" : p.embalagem}</span>
                       <span className="block">{p.preco ? `${mt(p.unitario)} por ${p.venda}` : "Preço sob consulta"}</span>
-                      <span className="block font-bold text-azul sm:hidden">{p.preco ? mt(p.subtotal) : "Sob consulta"}</span>
                       <button type="button" className="cursor-pointer underline hover:text-azul" aria-label={`Remover: ${p.nome}`} onClick={() => definirQuantidade(p.id, 0)}>Remover</button>
                     </div>
                   </div>
@@ -104,11 +104,12 @@ export function Encomenda() {
                   </div>
                   <span className="block text-center first-letter:uppercase">{p.unidade}</span>
                 </td>
-                <td className="p-3 text-right font-bold whitespace-nowrap max-sm:hidden">{p.preco ? mt(p.subtotal) : "Sob consulta"}</td>
+                <td className="p-3 text-right font-bold whitespace-nowrap">{p.preco ? mt(p.subtotal) : "Sob consulta"}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
         <Link href="/produtos" className="botao mt-5">Continuar a comprar</Link>
       </div>
 
