@@ -21,8 +21,8 @@ export function Newsletter() {
           </div>
         </div>
         <form onSubmit={enviar} className="w-full md:max-w-md">
-          <div className="flex gap-2">
-            <input name="email" type="email" required autoComplete="email" aria-label="O seu e-mail" placeholder="O seu e-mail" className="h-11 min-w-0 flex-1 rounded-full bg-white px-4 text-sm text-marinho" />
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input name="email" type="email" required autoComplete="email" aria-label="O seu e-mail" placeholder="O seu e-mail" className="h-11 w-full min-w-0 rounded-full sm:flex-1 bg-white px-4 text-sm text-marinho" />
             <button className="botao">Subscrever</button>
           </div>
         </form>

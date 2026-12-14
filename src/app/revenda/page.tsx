@@ -13,10 +13,11 @@ export default function Revenda() {
       <TopoPagina titulo="Seja um revendedor" texto="Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores" />
 
       <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_30rem]">
-        <section>
+        <section className="min-w-0">
           <Traco />
           <h2 className="titulo">Tamanhos e <span className="text-azul">preços</span></h2>
-          <table className="mt-4 w-full text-left">
+          <div className="overflow-x-auto">
+          <table className="mt-4 w-full min-w-[30rem] text-left">
             <thead>
               <tr className="border-b border-linha text-base lg:text-lg">
                 <th className="p-3">Produto</th>
@@ -40,6 +41,7 @@ export default function Revenda() {
               ))}
             </tbody>
           </table>
+          </div>
           <p className="descricao mt-4 flex gap-2"><Icone nome="camiao" className="mt-0.5 size-5 text-azul" />Transporte grátis para Maputo e Matola</p>
         </section>
 
