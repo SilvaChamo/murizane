@@ -105,7 +105,7 @@ export function Banner() {
                 return (
                   <div key={s.alt} inert={i !== actual} className={`col-start-1 row-start-1 self-end ${i === actual ? "entra" : "invisible"}`}>
                     <p className="w-fit rounded-full border border-linha bg-white px-3 py-1 text-xs font-bold text-marinho sm:text-sm">{s.etiqueta}</p>
-                    <Titulo className="mt-4 text-[min(38px,10vw)] leading-[1.08] font-extrabold tracking-tight sm:text-[42px] lg:text-[43px] min-[75rem]:text-[67px]">
+                    <Titulo className={`mt-4 text-[min(38px,10vw)] leading-[1.08] font-extrabold tracking-tight sm:text-[42px] lg:text-[43px] min-[75rem]:text-[67px] ${s.escuro ? "lg:[text-shadow:0_2px_3px_rgb(7_29_69/0.6)]" : ""}`}>
                       <span className="block min-[75rem]:whitespace-nowrap">{s.titulo[0]}</span>{" "}
                       <span className={`block min-[75rem]:whitespace-nowrap text-azul ${s.escuro ? "lg:text-[#7fd4f5]" : ""}`}>{s.titulo[1]}</span>
                     </Titulo>
