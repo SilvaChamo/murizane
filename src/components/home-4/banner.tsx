@@ -19,10 +19,12 @@ const slides = [
     accao: "Torne-se parceiro",
     href: "/revenda",
     imagem: ondas,
-    veu: "opacity-90",
-    fundo: "#cbe5f1",
+    // Um pouco para a direita, para as garrafas não ficarem em cima do texto.
+    afastada: true,
+    // O azul da borda esquerda da fotografia, que continua em ecrãs muito largos.
+    fundo: "#002f5f",
     alt: "Garrafão e garrafas de Água Murizane",
-    escuro: false,
+    escuro: true,
   },
   {
     etiqueta: "Gelada ou natural",
@@ -65,7 +67,7 @@ const slides = [
 export function Banner() {
   const [actual, setActual] = useState(0);
   const [parado, setParado] = useState(false);
-  const { escuro, accao, href } = slides[actual];
+  const { escuro, accao, href, panoramica } = slides[actual];
 
   useEffect(() => {
     if (parado || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -87,8 +89,8 @@ export function Banner() {
         <div className="relative aspect-[1344/1000] sm:aspect-[1344/800] lg:absolute lg:inset-0 lg:aspect-auto">
           {slides.map((s, i) => (
             <div key={s.alt} aria-hidden={i !== actual} className={`absolute inset-0 transition-opacity duration-700 ${i === actual ? "opacity-100" : "opacity-0"}`} style={{ backgroundColor: s.fundo }}>
-              <div className={s.panoramica ? "absolute inset-0" : "absolute inset-0 lg:left-auto lg:aspect-[1344/635] min-[85rem]:[mask-image:linear-gradient(to_right,transparent,black_15%)]"}>
-                <Image src={s.imagem} alt={s.alt} fill sizes={s.panoramica ? "(min-width: 64rem) 100vw, 170vw" : "(min-width: 64rem) 1700px, 170vw"} className={`object-cover ${s.panoramica ? "object-[75%_30%] lg:object-[center_30%]" : "object-[90%_center] lg:object-center"}`} loading={i === 0 ? "eager" : "lazy"} />
+              <div className={s.panoramica ? "absolute inset-0" : `absolute inset-0 lg:left-auto lg:aspect-[1344/635] min-[85rem]:[mask-image:linear-gradient(to_right,transparent,black_15%)] ${s.afastada ? "lg:translate-x-[10%]" : ""}`}>
+                <Image src={s.imagem} alt={s.alt} fill sizes={s.panoramica ? "(min-width: 64rem) 100vw, 170vw" : "(min-width: 64rem) 1700px, 170vw"} className={`object-cover ${s.panoramica ? "object-[75%_30%] lg:object-[65%_30%]" : "object-[90%_center] lg:object-center"}`} loading={i === 0 ? "eager" : "lazy"} />
               </div>
               {/* Sobreposição clara do lado do texto, só nas fotos onde as letras se perdem. */}
               {s.veu && <div className={`absolute inset-0 hidden bg-[linear-gradient(to_right,rgb(255_255_255/0.95),rgb(255_255_255/0.92)_20%,rgb(255_255_255/0.82)_34%,rgb(255_255_255/0.66)_44%,rgb(255_255_255/0.46)_53%,rgb(255_255_255/0.27)_61%,rgb(255_255_255/0.13)_69%,rgb(255_255_255/0.04)_76%,transparent_84%)] lg:block ${s.veu}`} />}
@@ -103,7 +105,7 @@ export function Banner() {
                 return (
                   <div key={s.alt} inert={i !== actual} className={`col-start-1 row-start-1 self-end ${i === actual ? "entra" : "invisible"}`}>
                     <p className="w-fit rounded-full border border-linha bg-white px-3 py-1 text-xs font-bold text-marinho sm:text-sm">{s.etiqueta}</p>
-                    <Titulo className="mt-4 text-[2.125rem] leading-[1.08] font-extrabold tracking-tight sm:text-[2.5rem] lg:text-[2.875rem] min-[75rem]:text-[70px]">
+                    <Titulo className="mt-4 text-[min(38px,10vw)] leading-[1.08] font-extrabold tracking-tight sm:text-[42px] lg:text-[43px] min-[75rem]:text-[67px]">
                       <span className="block min-[75rem]:whitespace-nowrap">{s.titulo[0]}</span>{" "}
                       <span className={`block min-[75rem]:whitespace-nowrap text-azul ${s.escuro ? "lg:text-[#7fd4f5]" : ""}`}>{s.titulo[1]}</span>
                     </Titulo>
@@ -112,13 +114,13 @@ export function Banner() {
                 );
               })}
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href={href} className="botao gap-2">
                 {accao} <Icone nome="seta" className="size-4" />
               </Link>
               <Link href="/sobre" className="botao botao-claro text-marinho ring-marinho">Conhecer a água</Link>
             </div>
-            <ul className={`${escuro ? "lg:[text-shadow:0_1px_2px_rgb(7_29_69/0.55)]" : ""} mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold sm:flex-nowrap sm:text-sm sm:whitespace-nowrap lg:gap-x-3 lg:text-[13px] min-[75rem]:gap-x-4 min-[75rem]:text-[13px] xl:gap-x-6 xl:text-sm`}>
+            <ul className={`${escuro || panoramica ? "lg:[text-shadow:0_1px_2px_rgb(7_29_69/0.55)]" : ""} mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold sm:flex-nowrap sm:text-sm sm:whitespace-nowrap lg:gap-x-3 lg:text-[13px] min-[75rem]:gap-x-4 min-[75rem]:text-[13px] xl:gap-x-6 xl:text-sm`}>
               <li className="flex items-center gap-2"><Icone nome="gota" />68 m de profundidade</li>
               <li className="flex items-center gap-2"><Icone nome="escudo" />Análises de laboratório</li>
               <li className="flex items-center gap-2"><Icone nome="camiao" />Transporte grátis</li>

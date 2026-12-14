@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, watch } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, watch } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
@@ -24,10 +24,14 @@ const fotos = {
   "Transporte/Tr1.webp": "transporte-1.webp",
   "Transporte/Tr2.webp": "transporte-2.webp",
   "Transporte/Tr3.webp": "transporte-3.webp",
-  "Hero/1.webp": "hero-1.webp",
-  "Hero/2.webp": "hero-2.webp",
-  "Hero/3.webp": "hero-3.webp",
-  "Hero/praia.webp": "hero-praia.webp",
+};
+// Fotos do slide: a de Hero/Final manda; sem ela, fica a de Hero.
+// «Hero1 juntas» é a Hero1 com as garrafas encostadas; deixa de contar quando a Hero1 for trocada.
+const slides = {
+  "hero-1.webp": ["Hero/Final/Hero1 juntas.webp", "Hero/Final/Hero1.webp", "Hero/1.webp"],
+  "hero-2.webp": ["Hero/Final/Hero2.webp", "Hero/2.webp"],
+  "hero-3.webp": ["Hero/Final/Hero3.webp", "Hero/3.webp"],
+  "hero-praia.webp": ["Hero/Final/Hero4.webp", "Hero/praia.webp"],
 };
 const empresa = path.join(process.cwd(), "..");
 const destino = path.join(process.cwd(), "src/fotos");
@@ -36,11 +40,20 @@ function copiar(de: string, para: string) {
   if (!existsSync(para) || !readFileSync(de).equals(readFileSync(para))) copyFileSync(de, para);
 }
 
+function ultrapassada(foto: string) {
+  const original = foto.replace(" juntas", "");
+  return original !== foto && existsSync(original) && statSync(original).ctimeMs > statSync(foto).ctimeMs;
+}
+
 function copiarFotos() {
   mkdirSync(destino, { recursive: true });
   for (const [origem, nome] of Object.entries(fotos)) {
     const de = path.join(empresa, origem);
     if (existsSync(de)) copiar(de, path.join(destino, nome));
+  }
+  for (const [nome, origens] of Object.entries(slides)) {
+    const de = origens.map((o) => path.join(empresa, o)).find((o) => existsSync(o) && !ultrapassada(o));
+    if (de) copiar(de, path.join(destino, nome));
   }
 }
 
