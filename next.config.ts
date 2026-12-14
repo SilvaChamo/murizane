@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, watch } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, watch, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
@@ -36,8 +36,29 @@ const slides = {
 const empresa = path.join(process.cwd(), "..");
 const destino = path.join(process.cwd(), "src/fotos");
 
-function copiar(de: string, para: string) {
-  if (!existsSync(para) || !readFileSync(de).equals(readFileSync(para))) copyFileSync(de, para);
+// Peso máximo das fotos do site: 100 KB, e 200 KB nas que vão a toda a largura (banners).
+const banners = /^(hero-|fabrica|fundo-mar|escritorio|quem-somos)/;
+
+async function reduzir(dados: Buffer, limite: number, nome: string) {
+  const { default: sharp } = await import("sharp");
+  const { width = 0 } = await sharp(dados).metadata();
+  // Primeiro aperta a compressão; só se não chegar é que encolhe a imagem.
+  for (const escala of [1, 0.9, 0.8, 0.7]) {
+    for (const quality of [82, 76, 70]) {
+      const imagem = sharp(dados).resize({ width: Math.round(width * escala) });
+      const saida = await (nome.endsWith(".jpg") ? imagem.jpeg({ quality, mozjpeg: true }) : imagem.webp({ quality, effort: 6, smartSubsample: true })).toBuffer();
+      if (saida.length <= limite) return saida;
+    }
+  }
+  return dados;
+}
+
+async function copiar(de: string, para: string) {
+  const nome = path.basename(para);
+  const limite = (banners.test(nome) ? 200 : 100) * 1024;
+  let dados = readFileSync(de);
+  if (dados.length > limite) dados = Buffer.from(await reduzir(dados, limite, nome));
+  if (!existsSync(para) || !dados.equals(readFileSync(para))) writeFileSync(para, dados);
 }
 
 function ultrapassada(foto: string) {
@@ -45,15 +66,15 @@ function ultrapassada(foto: string) {
   return original !== foto && existsSync(original) && statSync(original).ctimeMs > statSync(foto).ctimeMs;
 }
 
-function copiarFotos() {
+async function copiarFotos() {
   mkdirSync(destino, { recursive: true });
   for (const [origem, nome] of Object.entries(fotos)) {
     const de = path.join(empresa, origem);
-    if (existsSync(de)) copiar(de, path.join(destino, nome));
+    if (existsSync(de)) await copiar(de, path.join(destino, nome));
   }
   for (const [nome, origens] of Object.entries(slides)) {
     const de = origens.map((o) => path.join(empresa, o)).find((o) => existsSync(o) && !ultrapassada(o));
-    if (de) copiar(de, path.join(destino, nome));
+    if (de) await copiar(de, path.join(destino, nome));
   }
 }
 
@@ -71,8 +92,8 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default function config(fase: string) {
-  copiarFotos();
+export default async function config(fase: string) {
+  await copiarFotos();
   if (fase === PHASE_DEVELOPMENT_SERVER) {
     let espera: NodeJS.Timeout;
     for (const pasta of ["Produtos", "Slides", "Hero", "Transporte", "IMG", "BG"].map((p) => path.join(empresa, p)).filter(existsSync)) {
