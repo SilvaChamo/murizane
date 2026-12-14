@@ -115,7 +115,7 @@ export function Banner() {
                       <span className="block min-[75rem]:whitespace-nowrap">{s.titulo[0]}</span>{" "}
                       <span className={`block min-[75rem]:whitespace-nowrap text-azul ${s.escuro ? "lg:text-[#7fd4f5]" : ""}`}>{s.titulo[1]}</span>
                     </Titulo>
-                    <p className="mt-4 max-w-md text-base lg:text-lg">{s.texto}</p>
+                    <p className={`mt-4 max-w-md text-base lg:text-lg ${s.escuro ? "lg:[text-shadow:0_1px_2px_rgb(7_29_69/0.7)]" : ""}`}>{s.texto}</p>
                   </div>
                 );
               })}
@@ -126,7 +126,7 @@ export function Banner() {
               </Link>
               <Link href="/sobre" className="botao botao-claro text-marinho ring-marinho">Conhecer a água</Link>
             </div>
-            <ul className={`${escuro || panoramica ? "lg:[text-shadow:0_1px_2px_rgb(7_29_69/0.55)]" : ""} mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold sm:flex-nowrap sm:text-sm sm:whitespace-nowrap lg:gap-x-3 lg:text-[13px] min-[75rem]:gap-x-4 min-[75rem]:text-[13px] xl:gap-x-6 xl:text-sm`}>
+            <ul className={`${escuro ? "lg:[filter:drop-shadow(0_2px_3px_rgb(7_29_69/0.75))]" : panoramica ? "lg:[text-shadow:0_1px_2px_rgb(7_29_69/0.55)]" : ""} mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold sm:flex-nowrap sm:text-[15px] sm:whitespace-nowrap lg:gap-x-3 lg:text-[13px] min-[75rem]:gap-x-4 min-[75rem]:text-[13px] xl:gap-x-4 xl:text-[15px]`}>
               <li className="flex items-center gap-2"><Icone nome="gota" />68 m de profundidade</li>
               <li className="flex items-center gap-2"><Icone nome="escudo" />Análises de laboratório</li>
               <li className="flex items-center gap-2"><Icone nome="camiao" />Transporte grátis</li>
