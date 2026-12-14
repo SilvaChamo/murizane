@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FormularioContacto } from "@/components/formulario-contacto";
 import { Icone } from "@/components/home-4/icone";
-import { TopoPagina } from "@/components/topo-pagina";
+import { TopoPagina, Traco } from "@/components/topo-pagina";
 import { empresa } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Contactos" };
@@ -37,6 +37,7 @@ export default function Contactos() {
 
       <div className="pagina grid gap-6 py-10 lg:grid-cols-2">
         <section className="rounded-2xl bg-gelo p-6 lg:p-8">
+          <Traco />
           <h2 className="titulo">Escreva para <span className="text-azul">nós</span></h2>
           <FormularioContacto />
         </section>

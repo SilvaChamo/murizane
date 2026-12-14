@@ -5,16 +5,17 @@ import { Icone } from "@/components/home-4/icone";
 import { Momentos } from "@/components/home-4/momentos";
 import { Newsletter } from "@/components/home-4/newsletter";
 import { Produtos } from "@/components/home-4/produtos";
-import { DuasCores } from "@/components/topo-pagina";
+import { DuasCores, Traco } from "@/components/topo-pagina";
 import { SlideTransporte } from "@/components/home-4/slide-transporte";
 import { empresa } from "@/lib/dados";
 
-function Cabeca({ titulo, ligacao }: { titulo: string; ligacao?: string }) {
+function Cabeca({ titulo, ligacao, descricao }: { titulo: string; ligacao?: string; descricao?: string }) {
   return (
     <div className="flex items-end justify-between gap-3">
       <div>
-        <span className="mb-2 block h-1 w-8 rounded-full bg-azul" />
+        <Traco />
         <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px]"><DuasCores texto={titulo} /></h2>
+        {descricao && <p className="descricao text-[15px] sm:text-base lg:text-lg">{descricao}</p>}
       </div>
       {ligacao && (
         <Link href="/produtos" className="flex items-center gap-2 pb-1 text-sm font-bold hover:text-azul sm:text-base">
@@ -64,7 +65,7 @@ export default function Inicio() {
       <DaFonteAMesa />
 
       <section className="pagina pt-10">
-        <Cabeca titulo="Um tamanho para cada momento" />
+        <Cabeca titulo="Tamanho por ocasião" descricao="Oferecemos diferentes medidas de garrafas para cada momento, dentro ou fora de casa" />
         <Momentos />
       </section>
 

@@ -7,6 +7,11 @@ export function DuasCores({ texto, cor = "text-azul" }: { texto: string; cor?: s
   return i < 0 ? texto : <>{texto.slice(0, i + 1)}<span className={cor}>{texto.slice(i + 1)}</span></>;
 }
 
+/** O traço azul por cima dos títulos à esquerda que não têm antetítulo; os centrados não o levam. */
+export function Traco() {
+  return <span aria-hidden="true" className="mb-2 block h-1 w-8 rounded-full bg-azul" />;
+}
+
 export function TopoPagina({ titulo, texto }: { titulo: string; texto: string }) {
   return (
     <div className="relative mb-10 flex h-48 items-center overflow-hidden bg-marinho text-white">

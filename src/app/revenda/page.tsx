@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FormularioContacto } from "@/components/formulario-contacto";
 import { Icone } from "@/components/home-4/icone";
-import { TopoPagina } from "@/components/topo-pagina";
+import { TopoPagina, Traco } from "@/components/topo-pagina";
 import { produtos } from "@/lib/dados";
 
 export const metadata: Metadata = { title: "Seja um revendedor" };
@@ -14,6 +14,7 @@ export default function Revenda() {
 
       <div className="pagina grid items-start gap-8 pb-14 lg:grid-cols-[1fr_30rem]">
         <section>
+          <Traco />
           <h2 className="titulo">Tamanhos e <span className="text-azul">preços</span></h2>
           <table className="mt-4 w-full text-left">
             <thead>

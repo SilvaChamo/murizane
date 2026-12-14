@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icone } from "@/components/home-4/icone";
 import { Onda } from "@/components/onda";
-import { TopoPagina } from "@/components/topo-pagina";
+import { TopoPagina, Traco } from "@/components/topo-pagina";
 import mar from "@/fotos/fundo-mar.webp";
 import emCasa from "@/fotos/em-casa.jpg";
 import caixaGelo from "@/fotos/hero-1.webp";
@@ -74,8 +74,9 @@ export default function Sobre() {
       <section className="bg-gray-100">
         <div className="pagina grid items-center gap-10 py-14 lg:grid-cols-2 lg:items-stretch lg:gap-16">
           <div>
+            <Traco />
             <h2 className="titulo text-4xl sm:text-[44px] md:text-[56px]">O que <span className="text-azul">fazemos</span></h2>
-            <p className="descricao mt-2">A {empresa.proprietaria} faz a captação e a comercialização da Água Mineral Murizane, suave, agradável e muito acessível no mercado</p>
+            <p className="descricao mt-2 text-[15px] sm:text-base lg:text-lg">A {empresa.proprietaria} faz a captação e a comercialização da Água Mineral Murizane, suave, agradável e muito acessível no mercado</p>
             <ul className="mt-6 divide-y divide-linha border-y border-linha">
               {cuidados.map((c) => (
                 <li key={c.titulo} className="flex gap-4 py-4">
@@ -108,7 +109,7 @@ export default function Sobre() {
 
       <section className="pagina py-14 text-center lg:py-20">
         <h2 className="titulo text-[28px] sm:text-[44px] md:text-[56px]">Onde levamos a <span className="text-azul">água</span></h2>
-        <p className="descricao mt-2 flex justify-center gap-2"><Icone nome="local" className="mt-0.5 size-5 text-azul" />{empresa.morada}</p>
+        <p className="descricao mt-2 flex justify-center gap-2 text-[15px] sm:text-base lg:text-lg"><Icone nome="local" className="mt-0.5 size-5 text-azul" />{empresa.morada}</p>
         <div className="relative mt-10">
           {/* A linha do percurso: ao alto no telemóvel, deitada a partir do tablet. */}
           <span aria-hidden="true" className="absolute top-6 bottom-6 left-6 border-l-2 border-dashed border-agua md:right-[12.5%] md:bottom-auto md:left-[12.5%] md:border-t-2 md:border-l-0" />
