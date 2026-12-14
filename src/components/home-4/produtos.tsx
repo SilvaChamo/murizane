@@ -69,7 +69,7 @@ export function Produtos({ so, grelha }: { so?: string[]; grelha?: boolean }) {
               <div className="flex flex-1 flex-col p-3 text-center">
                 <h3 className="titulo-pequeno mb-3 whitespace-nowrap text-[length:min(1.125rem,8.8cqw)] sm:text-[length:min(1.25rem,8.8cqw)] lg:text-[length:min(1.5rem,8.8cqw)]">{p.nome}</h3>
                 <div className="mt-auto">
-                  <Adicionar id={p.id} nome={p.nome} preco={p.preco} mais={grelha} icone={<Icone nome="carrinho" className="size-6 [stroke-width:2.2]" />} />
+                  <Adicionar id={p.id} nome={p.nome} preco={p.preco} icone={<Icone nome="carrinho" className="size-6 [stroke-width:2.2]" />} />
                 </div>
               </div>
             </li>
