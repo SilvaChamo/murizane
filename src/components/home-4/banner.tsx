@@ -13,7 +13,7 @@ import praia from "@/fotos/hero-praia.webp";
 // Os títulos seguem os cartazes da pasta Hero/referencia.
 const slides = [
   {
-    etiqueta: "Lucro que cresce, qualidade que conquista",
+    etiqueta: "Lucro que cresce",
     titulo: ["Seja um revendedor", "Murizane"],
     texto: "Abastecemos o seu negócio: mercearias, supermercados, lojas e distribuidores",
     accao: "Torne-se parceiro",
@@ -49,7 +49,7 @@ const slides = [
     escuro: false,
   },
   {
-    etiqueta: "Há mais de 12 anos na Matola",
+    etiqueta: "Há mais de 12 anos",
     titulo: ["Água mineral pura", "na sua mesa"],
     texto: "Captada a 68 metros de profundidade, sem gás, em garrafas e garrafão",
     accao: "Encomendar",
@@ -104,7 +104,13 @@ export function Banner() {
                 const Titulo = i === 0 ? "h1" : "h2";
                 return (
                   <div key={s.alt} inert={i !== actual} className={`col-start-1 row-start-1 self-end ${i === actual ? "entra" : "invisible"}`}>
-                    <p className="w-fit rounded-full border border-linha bg-white px-3 py-1 text-xs font-bold text-marinho sm:text-sm">{s.etiqueta}</p>
+                    <p className={`flex w-fit items-center gap-3 py-1 text-xs font-bold tracking-wide text-azul uppercase sm:text-sm ${s.escuro ? "lg:text-[#7fd4f5] lg:[text-shadow:0_1px_2px_rgb(7_29_69/0.7)]" : ""}`}>
+                      <span aria-hidden="true" className="relative flex size-2 shrink-0">
+                        <span className="absolute size-full animate-ping rounded-full bg-current opacity-75 motion-reduce:animate-none" />
+                        <span className="size-2 rounded-full bg-current" />
+                      </span>
+                      {s.etiqueta}
+                    </p>
                     <Titulo className={`mt-4 text-[min(38px,10vw)] leading-[1.08] font-extrabold tracking-tight sm:text-[42px] lg:text-[43px] min-[75rem]:text-[67px] ${s.escuro ? "lg:[text-shadow:0_2px_3px_rgb(7_29_69/0.6)]" : ""}`}>
                       <span className="block min-[75rem]:whitespace-nowrap">{s.titulo[0]}</span>{" "}
                       <span className={`block min-[75rem]:whitespace-nowrap text-azul ${s.escuro ? "lg:text-[#7fd4f5]" : ""}`}>{s.titulo[1]}</span>
