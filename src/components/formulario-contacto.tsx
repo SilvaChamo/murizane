@@ -10,7 +10,13 @@ export function FormularioContacto({ assunto = "", dica = "Escreva aqui a sua me
     const titulo = String(d.get("assunto"));
     const corpo = `${d.get("mensagem")}\n\n${d.get("nome")}\n${d.get("telefone")}`;
     if ((e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email") location.href = `mailto:${empresa.email}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(corpo)}`;
-    else open(`https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(`${titulo}\n\n${corpo}`)}`, "_blank", "noopener");
+    else {
+      const url = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(`${titulo}\n\n${corpo}`)}`;
+      // Há navegadores que bloqueiam a janela nova: nesse caso o WhatsApp abre na própria página.
+      const aba = open(url, "_blank");
+      if (aba) aba.opener = null;
+      else location.href = url;
+    }
   }
 
   return (
