@@ -22,7 +22,9 @@ async function ConteudoEntrar({ searchParams }: { searchParams: PageProps<"/pain
   return (
     <div className="grid min-h-screen place-items-center bg-[linear-gradient(135deg,#f1f1f3,#dadfe6_50%,#bac5d4)] p-4">
       <div className="w-full max-w-md rounded-[28px] border-2 border-white/90 bg-white/40 p-8 shadow-[0_0_0_6px_rgba(255,255,255,0.3),0_18px_40px_rgba(11,47,107,0.16)] backdrop-blur-xl">
-        <Image src="/logo.png" alt="Água Murizane" width={112} height={66} className="mx-auto h-auto w-28" />
+        <Link href="/" className="mx-auto block w-fit">
+          <Image src="/logo.png" alt="Água Murizane" width={112} height={66} className="h-auto w-28" />
+        </Link>
         <h1 className="sr-only">Fazer login</h1>
         <form action={entrar} className="mt-8 space-y-4">
           <div>
