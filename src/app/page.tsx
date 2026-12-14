@@ -15,7 +15,7 @@ function Cabeca({ titulo, ligacao, descricao }: { titulo: string; ligacao?: stri
     <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
       <div>
         <Traco />
-        <h2 className="titulo text-[25px] sm:text-[41px] md:text-[53px]"><DuasCores texto={titulo} /></h2>
+        <h2 className="titulo text-[23px] sm:text-[39px] md:text-[51px]"><DuasCores texto={titulo} /></h2>
         {descricao && <p className="descricao text-[15px] sm:text-base lg:text-lg">{descricao}</p>}
       </div>
       {ligacao && (
@@ -51,7 +51,7 @@ export default function Inicio() {
             <div className="relative flex flex-col overflow-hidden rounded-2xl bg-gelo md:min-h-72 md:flex-row">
               <div className="relative flex flex-col justify-center p-6 md:w-1/2 lg:p-10">
                 <p className="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold sm:text-sm">Entrega sem custo</p>
-                <h2 className="titulo text-[25px] sm:text-[41px] md:text-[53px] mt-3">
+                <h2 className="titulo text-[23px] sm:text-[39px] md:text-[51px] mt-3">
                   Transporte <span className="text-azul">grátis</span>
                 </h2>
                 <p className="mt-1 text-base lg:text-lg">Para Maputo e Matola, em casa ou no escritório</p>

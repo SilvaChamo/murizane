@@ -51,7 +51,7 @@ export function DaFonteAMesa() {
       <div ref={bloco} className="pagina grid gap-10 max-md:gap-[100px] md:grid-cols-[2fr_3fr] lg:grid-cols-[minmax(0,1fr)_37rem] xl:grid-cols-[min-content_37rem] xl:justify-center">
         <div className="md:sticky md:top-[4.25rem] md:self-start">
           <p className="font-titulo text-7xl leading-none font-extrabold sm:text-8xl">68 m</p>
-          <h2 className="titulo text-[25px] sm:text-[41px] md:text-[53px] leading-[1.1] xl:whitespace-nowrap">Da fonte até à sua <span className="text-azul">mesa</span></h2>
+          <h2 className="titulo text-[23px] sm:text-[39px] md:text-[51px] leading-[1.1] xl:whitespace-nowrap">Da fonte até à sua <span className="text-azul">mesa</span></h2>
           <p className="texto mt-0 lg:text-lg">É a profundidade do aquífero de onde vem a Água Murizane. Daí até si são seis passos</p>
         </div>
         <div>
