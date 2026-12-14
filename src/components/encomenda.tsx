@@ -71,7 +71,8 @@ export function Encomenda() {
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
-      <div>
+      {/* As duas colunas fixam: a mais curta fica parada enquanto a outra sobe. */}
+      <div className="lg:sticky lg:top-24">
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-linha text-base lg:text-lg">
@@ -108,7 +109,7 @@ export function Encomenda() {
             ))}
           </tbody>
         </table>
-        <Link href="/produtos" className="botao botao-claro mt-5">Continuar a comprar</Link>
+        <Link href="/produtos" className="botao mt-5">Continuar a comprar</Link>
       </div>
 
       <form onSubmit={enviar} className="overflow-hidden rounded-2xl bg-gelo text-sm font-bold lg:sticky lg:top-24 lg:text-base">
