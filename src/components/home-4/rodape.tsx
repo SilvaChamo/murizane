@@ -18,7 +18,7 @@ const redes = [
 export function RodapeHome4() {
   return (
     <footer className="home-4 bg-[#071d45] text-white">
-      <div className="pagina grid gap-8 py-10 text-sm sm:grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_2fr_3fr]">
+      <div className="pagina grid gap-8 py-10 text-[15px] sm:grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_2fr_3fr]">
         <div>
           <Image src="/logo.png" alt={empresa.nome} width={392} height={227} className="h-14 w-auto brightness-0 invert" />
           <p className="mt-3 max-w-xs">Água mineral pura, orgulhosamente moçambicana. Vem de um aquífero a 68 metros de profundidade, é analisada em laboratório e engarrafada pela {empresa.proprietaria}</p>
@@ -32,7 +32,7 @@ export function RodapeHome4() {
         </div>
         {colunas.map((c) => (
           <div key={c.titulo}>
-            <h2 className="text-lg font-extrabold lg:text-xl">{c.titulo}</h2>
+            <h2 className="text-[19px] font-extrabold lg:text-[21px]">{c.titulo}</h2>
             {c.ligacoes.map(([nome, href]) => (
               // <a> nos produtos: só um carregamento completo faz o :target marcar o cartão.
               href.includes("#") ? <a key={nome} href={href} className="mt-2 block hover:underline">{nome}</a> : <Link key={nome} href={href} className="mt-2 block hover:underline">{nome}</Link>
@@ -40,7 +40,7 @@ export function RodapeHome4() {
           </div>
         ))}
         <div>
-          <h2 className="text-lg font-extrabold lg:text-xl">Contacte-nos</h2>
+          <h2 className="text-[19px] font-extrabold lg:text-[21px]">Contacte-nos</h2>
           <a href={`mailto:${empresa.email}`} className="mt-2 flex gap-2 hover:underline"><Icone nome="carta" className="size-4" />{empresa.email}</a>
           {empresa.telefones.map((t) => (
             <a key={t} href={`tel:+258${t.replaceAll(" ", "")}`} className="mt-2 flex gap-2 hover:underline"><Icone nome="telefone" className="size-4" />+258 {t}</a>
