@@ -51,6 +51,11 @@ h3 {
   .campo {
     @apply mt-1 h-10 w-full rounded-lg border border-linha bg-white px-3 text-base font-normal;
   }
+  /* Seta própria a 10 px da margem direita: a do navegador não se deixa afastar. */
+  select.campo {
+    @apply appearance-none pr-9;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2f6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
+  }
 }
 
 .waves {
@@ -135,3 +140,11 @@ h3 {
     transition: none !important;
   }
 }
+
+/* Ao imprimir a cotação sai só a folha, num A4 sem margens do navegador (sem cabeçalhos nem endereço). */
+@media print {
+  body:has(#cotacao) :not(:has(#cotacao), #cotacao, #cotacao *) { display: none !important; }
+  body:has(#cotacao), body:has(#cotacao) :has(#cotacao) { margin: 0 !important; padding: 0 !important; min-height: 0 !important; max-width: none !important; }
+  #cotacao { page: cotacao; zoom: 1 !important; border: 0; min-height: 296mm; }
+}
+@page cotacao { size: A4; margin: 0; }

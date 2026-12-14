@@ -5,7 +5,7 @@ import type { Carrinho } from "@/lib/carrinho";
 const plural = { caixa: "caixas", garrafa: "garrafas", "garrafão": "garrafões", "máquina": "máquinas" } as const;
 const valor = (preco: string) => Number(preco.replace(/\D/g, ""));
 export const mt = (n: number) => `${n.toLocaleString("pt-PT")} MT`;
-export const campos = ["nome", "telefone", "zona", "endereco"] as const;
+export const campos = ["nome", "nuit", "telefone", "zona", "endereco", "pagamento"] as const;
 export type Dados = Record<(typeof campos)[number], string>;
 
 export function contas(carrinho: Carrinho) {
@@ -29,8 +29,10 @@ export function textoEncomenda(carrinho: Carrinho, d: Dados) {
     `Total: ${totalTexto}`,
     "",
     `Nome: ${d.nome}`,
+    ...(d.nuit ? [`NUIT: ${d.nuit}`] : []),
     `Telefone: ${d.telefone}`,
     `Zona: ${d.zona}`,
     `Endereço: ${d.endereco}`,
+    `Modalidade de pagamento: ${d.pagamento}`,
   ].join("\n");
 }
