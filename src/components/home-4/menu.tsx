@@ -114,7 +114,7 @@ export function MenuHome4() {
         </nav>
         <div className="flex items-center justify-self-end gap-2">
           <Pesquisa />
-          <Link href="/conta" aria-label="A minha conta" className="grid size-10 place-items-center rounded-full hover:bg-gelo">
+          <Link href="/painel" aria-label="A minha conta" className="grid size-10 place-items-center rounded-full hover:bg-gelo">
             <Icone nome="conta" className="size-6" />
           </Link>
           <Link href="/carrinho" aria-label={`Carrinho (${total})`} className="relative grid size-10 place-items-center rounded-full hover:bg-gelo">

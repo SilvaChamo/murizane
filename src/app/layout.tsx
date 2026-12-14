@@ -4,6 +4,7 @@ import { BarraContactos } from "@/components/cabecalho";
 import { MenuHome4 } from "@/components/home-4/menu";
 import { RodapeHome4 } from "@/components/home-4/rodape";
 import { empresa } from "@/lib/dados";
+import { SiteOuPainel } from "@/components/site-ou-painel";
 import "./globals.css";
 
 const texto = Figtree({ variable: "--font-texto", subsets: ["latin"] });
@@ -18,10 +19,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt" className={`${texto.variable} ${marca.variable} h-full antialiased`}>
       <body className="flex min-h-full min-w-[320px] flex-col">
-        <BarraContactos />
-        <MenuHome4 />
-        <main className="flex-1">{children}</main>
-        <RodapeHome4 />
+        <SiteOuPainel cabecalho={<><BarraContactos /><MenuHome4 /></>} rodape={<RodapeHome4 />}>
+          {children}
+        </SiteOuPainel>
       </body>
     </html>
   );
