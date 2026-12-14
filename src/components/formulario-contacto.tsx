@@ -1,21 +1,45 @@
 "use client";
 
+import { useEffect, useState, useTransition } from "react";
+import { envioDirecto, enviarMensagem, type Mensagem } from "@/app/contactos/enviar";
 import { Icone } from "@/components/home-4/icone";
 import { empresa } from "@/lib/dados";
 
 export function FormularioContacto({ assunto = "", dica = "Escreva aqui a sua mensagem" }: { assunto?: string; dica?: string }) {
+  const [directo, setDirecto] = useState(false);
+  const [aEnviar, iniciar] = useTransition();
+  const [feito, setFeito] = useState<{ email: boolean; whatsapp: boolean; correio: string; conversa: string } | null>(null);
+  useEffect(() => {
+    envioDirecto().then(setDirecto).catch(() => {});
+  }, []);
+
   function enviar(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const titulo = String(d.get("assunto"));
-    const corpo = `${d.get("mensagem")}\n\n${d.get("nome")}\n${d.get("telefone")}`;
-    if ((e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email") location.href = `mailto:${empresa.email}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(corpo)}`;
+    const form = e.currentTarget;
+    const d = new FormData(form);
+    const campo = (nome: keyof Mensagem) => String(d.get(nome));
+    const titulo = campo("assunto");
+    const corpo = `${campo("mensagem")}\n\n${campo("nome")}\n${campo("telefone")}`;
+    const correio = `mailto:${empresa.email}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(corpo)}`;
+    const conversa = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(`${titulo}\n\n${corpo}`)}`;
+
+    // Com as chaves no servidor, a mesma mensagem segue para o e-mail e para o WhatsApp sem abrir nada.
+    if (directo) {
+      setFeito(null);
+      return iniciar(async () => {
+        const mensagem = { nome: campo("nome"), telefone: campo("telefone"), assunto: titulo, mensagem: campo("mensagem") };
+        const r = await enviarMensagem(mensagem, String(d.get("site"))).catch(() => ({ email: false, whatsapp: false }));
+        setFeito({ ...r, correio, conversa });
+        if (r.email && r.whatsapp) form.reset();
+      });
+    }
+
+    if ((e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email") location.href = correio;
     else {
-      const url = `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(`${titulo}\n\n${corpo}`)}`;
       // Há navegadores que bloqueiam a janela nova: nesse caso o WhatsApp abre na própria página.
-      const aba = open(url, "_blank");
+      const aba = open(conversa, "_blank");
       if (aba) aba.opener = null;
-      else location.href = url;
+      else location.href = conversa;
     }
   }
 
@@ -35,16 +59,25 @@ export function FormularioContacto({ assunto = "", dica = "Escreva aqui a sua me
       </label>
       <label className="sm:col-span-2">
         Mensagem
-        <textarea className="campo h-32 py-2" name="mensagem" required placeholder={dica} />
+        <textarea className="campo h-32 py-2" name="mensagem" required maxLength={700} placeholder={dica} />
       </label>
       <div className="flex flex-wrap gap-3 sm:col-span-2">
-        <button className="botao gap-2" value="whatsapp">
+        <button className="botao gap-2" value="whatsapp" disabled={aEnviar}>
           <Icone nome="whatsapp" className="size-4" /> Enviar por WhatsApp
         </button>
-        <button className="botao botao-claro gap-2" value="email">
+        <button className="botao botao-claro gap-2" value="email" disabled={aEnviar}>
           <Icone nome="carta" className="size-4" /> Enviar por e-mail
         </button>
       </div>
+      {/* Campo escondido: só os programas de spam o preenchem. */}
+      <input className="hidden" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {feito && (
+        <p role="status" className="descricao flex flex-wrap gap-x-3 sm:col-span-2">
+          {feito.email && feito.whatsapp ? "Mensagem enviada para o e-mail e para o WhatsApp" : feito.email ? "Mensagem enviada por e-mail" : feito.whatsapp ? "Mensagem enviada por WhatsApp" : "Não foi possível enviar daqui"}
+          {!feito.whatsapp && <a className="text-azul underline" href={feito.conversa} target="_blank" rel="noreferrer">Enviar também pelo WhatsApp</a>}
+          {!feito.email && <a className="text-azul underline" href={feito.correio}>Enviar também pelo e-mail</a>}
+        </p>
+      )}
     </form>
   );
 }
