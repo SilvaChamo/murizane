@@ -14,7 +14,7 @@ export function TemasPerguntas() {
       <aside className="max-lg:contents lg:sticky lg:top-24">
         <nav aria-label="Temas" className="flex flex-wrap gap-2 lg:flex-col lg:gap-4">
           {perguntas.map((g, i) => (
-            <button key={g.grupo} type="button" aria-pressed={i === activo} aria-controls={`tema-${i}`} onClick={() => setActivo(i)} className={`cursor-pointer rounded-full px-5 py-2.5 text-center text-base font-bold text-white transition-colors sm:text-lg lg:text-xl ${i === activo ? "bg-marinho" : "bg-azul hover:bg-marinho"}`}>
+            <button key={g.grupo} type="button" aria-pressed={i === activo} aria-controls={`tema-${i}`} onClick={() => setActivo(i)} className={`cursor-pointer rounded-full px-5 py-2.5 text-center text-[15px] font-bold text-white transition-colors sm:text-base lg:text-[17px] ${i === activo ? "bg-marinho" : "bg-azul hover:bg-marinho"}`}>
               {g.grupo}
             </button>
           ))}
