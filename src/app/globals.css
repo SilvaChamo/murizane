@@ -25,6 +25,13 @@ h3 {
   font-family: var(--font-titulo);
 }
 
+/* Com a barra do carrinho aberta no computador, a página cede-lhe o lugar à direita (26rem = largura da barra). */
+@media (min-width: 64rem) {
+  html.gaveta-aberta body {
+    margin-right: 26rem;
+  }
+}
+
 @layer components {
   .pagina {
     @apply mx-auto w-full max-w-[calc(1280px+2rem)] px-4;
