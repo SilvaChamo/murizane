@@ -43,7 +43,7 @@ function Pesquisa() {
       onSubmit={procurar}
       onBlur={(e) => e.currentTarget.contains(e.relatedTarget) || setAberta(false)}
       onKeyDown={(e) => e.key === "Escape" && campo.current?.blur()}
-      className="size-10 sm:relative"
+      className={`size-8 sm:relative sm:flex sm:justify-end sm:transition-[width] sm:duration-500 sm:ease-in-out ${aberta ? "sm:w-56 lg:w-36 min-[75rem]:w-52 xl:w-60" : "sm:w-8"}`}
     >
       <input
         ref={campo}
@@ -53,7 +53,7 @@ function Pesquisa() {
         placeholder="Procurar produtos…"
         tabIndex={aberta ? 0 : -1}
         onInput={(e) => e.currentTarget.setCustomValidity("")}
-        className={`absolute h-10 rounded-full border border-linha bg-gelo text-sm duration-500 ease-in-out [&::-webkit-calendar-picker-indicator]:hidden! max-sm:inset-x-4 max-sm:top-full max-sm:mt-1 max-sm:px-4 sm:top-0 sm:right-0 sm:w-64 sm:pr-11 sm:pl-4 lg:max-xl:top-[3.75rem] ${aberta ? "visible transition-[clip-path] [clip-path:inset(0_0_0_0_round_9999px)]" : "invisible transition-[clip-path,visibility] [clip-path:inset(0_0_0_100%_round_9999px)]"}`}
+        className={`absolute rounded-full border border-linha bg-gelo text-sm duration-500 ease-in-out [&::-webkit-calendar-picker-indicator]:hidden! max-sm:inset-x-4 max-sm:top-full max-sm:mt-1 max-sm:h-10 max-sm:px-4 sm:inset-0 sm:h-8 sm:pr-9 sm:pl-4 ${aberta ? "visible transition-[clip-path] [clip-path:inset(0_0_0_0_round_9999px)]" : "invisible transition-[clip-path,visibility] [clip-path:inset(0_0_0_100%_round_9999px)]"}`}
       />
       <button
         type="submit"
@@ -68,9 +68,9 @@ function Pesquisa() {
           if (aberta) campo.current?.blur();
           else campo.current?.focus();
         }}
-        className={`relative grid size-10 cursor-pointer place-items-center rounded-full ${aberta ? "" : "hover:bg-gelo"}`}
+        className={`relative grid size-8 shrink-0 cursor-pointer place-items-center rounded-full ${aberta ? "text-marinho" : "text-white transition-colors hover:bg-white/15"}`}
       >
-        <Icone nome="pesquisa" className="size-6" />
+        <Icone nome="pesquisa" className="size-[18px]" />
       </button>
     </form>
   );
@@ -80,6 +80,7 @@ export function MenuHome4() {
   const total = Object.values(useCarrinho()).reduce((a, b) => a + b, 0);
   const caminho = usePathname();
   const [fixa, setFixa] = useState(false);
+  const botaoMenu = useRef<HTMLButtonElement>(null);
 
   // A barra sai com a página e só depois desce, presa ao topo; volta ao sítio quando lá se chega outra vez.
   useEffect(() => {
@@ -113,20 +114,34 @@ export function MenuHome4() {
           ))}
         </nav>
         <div className="flex items-center justify-self-end gap-2">
-          <Pesquisa />
-          <Link href="/painel" aria-label="A minha conta" className="grid size-10 place-items-center rounded-full hover:bg-gelo">
-            <Icone nome="conta" className="size-6" />
-          </Link>
-          <Link href="/carrinho" aria-label={`Carrinho (${total})`} className="relative grid size-10 place-items-center rounded-full hover:bg-gelo">
-            <Icone nome="carrinho" className="size-6" />
-            <span className="absolute top-0 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-azul px-1 text-[11px] font-bold text-white">{total}</span>
-          </Link>
-          <button type="button" popoverTarget="menu-home-4" className="botao botao-claro lg:hidden">Menu</button>
+          {/* Pesquisa à esquerda, «Entrar» ao centro e carrinho à direita, na mesma cápsula. */}
+          <div className="flex items-center gap-1 rounded-full bg-marinho p-[3px]">
+            <Pesquisa />
+            <Link href="/painel" className="flex h-8 items-center gap-2 rounded-full max-[359px]:w-8 max-[359px]:justify-center max-[359px]:px-0 bg-azul px-3.5 text-[13px] font-bold text-white transition-colors hover:bg-white hover:text-marinho">
+              <Icone nome="conta" className="size-[18px]" />
+              <span className="max-[359px]:sr-only">Entrar</span>
+            </Link>
+            <Link href="/carrinho" aria-label={`Carrinho (${total})`} className="relative grid size-8 place-items-center rounded-full text-white transition-colors hover:bg-white/15">
+              <Icone nome="carrinho" className="size-[18px]" />
+              <span className="absolute -top-1 -right-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#7fd4f5] px-1 text-[11px] font-bold text-marinho ring-2 ring-marinho">{total}</span>
+            </Link>
+          </div>
+          <button ref={botaoMenu} type="button" popoverTarget="menu-home-4" className="botao h-[38px] bg-marinho text-white hover:bg-azul lg:hidden">Menu</button>
         </div>
       </div>
-      <nav id="menu-home-4" popover="auto" aria-label="Menu" className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[80svh] w-full overflow-y-auto border-t border-linha bg-white p-0 text-marinho shadow-lg backdrop:bg-marinho/40">
+      {/* Abre por baixo do botão «Menu», à direita, e não no fundo do ecrã. */}
+      <nav
+        id="menu-home-4"
+        popover="auto"
+        aria-label="Menu"
+        onToggle={(e) => {
+          if (e.newState !== "open" || !botaoMenu.current) return;
+          e.currentTarget.style.top = `${botaoMenu.current.getBoundingClientRect().bottom + 8}px`;
+        }}
+        className="fixed top-auto right-4 bottom-auto left-auto m-0 max-h-[calc(100svh-6rem)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-linha bg-white p-0 text-marinho shadow-xl backdrop:bg-marinho/40"
+      >
         {paginas.map((p) => (
-          <Link key={p.href} href={p.href} className="block px-4 py-3 text-[15px] font-bold odd:bg-gelo" onClick={(e) => e.currentTarget.parentElement?.hidePopover()}>
+          <Link key={p.href} href={p.href} aria-current={p.href === caminho ? "page" : undefined} className={`block px-5 py-3.5 text-lg font-bold odd:bg-gelo hover:text-azul ${p.href === caminho ? "text-azul" : ""}`} onClick={(e) => e.currentTarget.parentElement?.hidePopover()}>
             {p.nome}
           </Link>
         ))}

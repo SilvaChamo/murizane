@@ -148,3 +148,36 @@ h3 {
   #cotacao { page: cotacao; zoom: 1 !important; border: 0; min-height: 296mm; }
 }
 @page cotacao { size: A4; margin: 0; }
+
+/* O menu do telemóvel desliza da direita para a esquerda ao abrir e volta para a direita ao fechar. */
+#menu-home-4 {
+  transform: translateX(calc(100% + 1rem));
+  opacity: 0;
+  transition: transform 350ms ease-out, opacity 350ms ease-out, overlay 350ms allow-discrete, display 350ms allow-discrete;
+}
+#menu-home-4:popover-open {
+  transform: translateX(0);
+  opacity: 1;
+}
+#menu-home-4::backdrop {
+  opacity: 0;
+  transition: opacity 350ms ease-out, overlay 350ms allow-discrete, display 350ms allow-discrete;
+}
+#menu-home-4:popover-open::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  #menu-home-4:popover-open {
+    transform: translateX(calc(100% + 1rem));
+    opacity: 0;
+  }
+  #menu-home-4:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu-home-4,
+  #menu-home-4::backdrop {
+    transition: none;
+  }
+}
