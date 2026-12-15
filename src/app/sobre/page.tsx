@@ -6,7 +6,7 @@ import { Onda } from "@/components/onda";
 import { TopoPagina, Traco } from "@/components/topo-pagina";
 import mar from "@/fotos/fundo-mar.webp";
 import emCasa from "@/fotos/em-casa.jpg";
-import geleira from "@/fotos/geleira.webp";
+import caixaGelo from "@/fotos/hero-1.webp";
 import cascata from "@/fotos/quem-somos.webp";
 import entrega from "@/fotos/transporte-2.webp";
 import { empresa } from "@/lib/dados";
@@ -46,7 +46,7 @@ export default function Sobre() {
             <Image src={entrega} alt="Entrega de garrafões a uma mercearia" fill sizes="(min-width: 1024px) 420px, 70vw" className="rounded-2xl object-cover" />
           </div>
           <div className="relative">
-            <Image src={geleira} alt="Geleira cheia de garrafas de Água Murizane" fill sizes="(min-width: 1024px) 420px, 70vw" className="rounded-2xl object-cover" />
+            <Image src={caixaGelo} alt="Garrafas de Água Murizane em gelo" fill sizes="(min-width: 1024px) 700px, 120vw" className="rounded-2xl object-cover object-right" />
           </div>
         </div>
       </section>
