@@ -46,7 +46,7 @@ export default function Sobre() {
             <Image src={entrega} alt="Entrega de garrafões a uma mercearia" fill sizes="(min-width: 1024px) 420px, 70vw" className="rounded-2xl object-cover" />
           </div>
           <div className="relative">
-            <Image src={geleira} alt="Geleira com garrafas de Água Murizane na praia" fill sizes="(min-width: 1024px) 420px, 70vw" className="rounded-2xl object-cover" />
+            <Image src={geleira} alt="Geleira cheia de garrafas de Água Murizane" fill sizes="(min-width: 1024px) 420px, 70vw" className="rounded-2xl object-cover" />
           </div>
         </div>
       </section>
