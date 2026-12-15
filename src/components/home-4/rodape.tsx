@@ -5,7 +5,7 @@ import { empresa } from "@/lib/dados";
 
 const colunas = [
   { titulo: "Ligações rápidas", ligacoes: [["Início", "/"], ["Produtos", "/produtos"], ["Sobre nós", "/sobre"], ["Contactos", "/contactos"]] },
-  { titulo: "Para empresas", ligacoes: [["Ser revendedor", "/revenda"], ["Água para o escritório", "/produtos#produto-dispensador"], ["Garrafão retornável", "/produtos#produto-18l"], ["Pedir cotação", "/contactos"]] },
+  { titulo: "Para empresas", ligacoes: [["Ser revendedor", "/revenda"], ["Água para o escritório", "/produtos#produto-dispensador"], ["Garrafão retornável", "/produtos#produto-18l"], ["Pedir cotação", "/produtos?cotacao=1"]] },
   { titulo: "Apoio ao cliente", ligacoes: [["Perguntas", "/perguntas"], ["Carrinho", "/carrinho"], ["A minha conta", "/conta"]] },
 ];
 
