@@ -53,7 +53,7 @@ function Pesquisa() {
         placeholder="Procurar produtos…"
         tabIndex={aberta ? 0 : -1}
         onInput={(e) => e.currentTarget.setCustomValidity("")}
-        className={`absolute rounded-full border border-linha bg-gelo text-sm duration-500 ease-in-out [&::-webkit-calendar-picker-indicator]:hidden! max-sm:inset-x-4 max-sm:top-full max-sm:mt-1 max-sm:h-10 max-sm:px-4 sm:inset-0 sm:h-8 sm:pr-9 sm:pl-4 ${aberta ? "visible transition-[clip-path] [clip-path:inset(0_0_0_0_round_9999px)]" : "invisible transition-[clip-path,visibility] [clip-path:inset(0_0_0_100%_round_9999px)]"}`}
+        className={`absolute rounded-full border border-linha bg-gelo text-sm duration-500 ease-in-out [&::-webkit-calendar-picker-indicator]:hidden! max-sm:inset-x-4 max-sm:top-full max-sm:mt-1 max-sm:h-10 max-sm:px-4 sm:inset-0 sm:h-8 sm:w-full sm:min-w-0 ${aberta ? "visible transition-[clip-path,padding] sm:pr-9 sm:pl-4 [clip-path:inset(0_0_0_0_round_9999px)]" : "invisible text-transparent placeholder:text-transparent transition-[clip-path,visibility,padding] sm:px-0 max-sm:[clip-path:inset(0_0_0_100%_round_9999px)] sm:[clip-path:inset(0_0_0_calc(100%_-_2rem)_round_9999px)]"}`}
       />
       <button
         type="submit"
@@ -61,16 +61,18 @@ function Pesquisa() {
         aria-expanded={aberta}
         onMouseDown={(e) => e.preventDefault()}
         onClick={(e) => {
-          if (aberta && campo.current?.value) return;
+          // No telemóvel o campo abre por baixo da barra e o botão passa a «X»: fecha sempre; a pesquisa envia-se com o Enter.
+          if (aberta && campo.current?.value && matchMedia("(min-width: 40rem)").matches) return;
           e.preventDefault();
           // O campo tem de estar visível antes de receber o cursor.
           flushSync(() => setAberta(!aberta));
           if (aberta) campo.current?.blur();
           else campo.current?.focus();
         }}
-        className={`relative grid size-8 shrink-0 cursor-pointer place-items-center rounded-full ${aberta ? "text-marinho" : "text-white transition-colors hover:bg-white/15"}`}
+        className={`relative grid size-8 shrink-0 cursor-pointer place-items-center rounded-full ${aberta ? "text-white sm:text-marinho" : "text-white transition-colors duration-500 hover:bg-white/15"}`}
       >
-        <Icone nome="pesquisa" className="size-[18px]" />
+        <Icone nome={aberta ? "fechar" : "pesquisa"} className="size-[18px] sm:hidden" />
+        <Icone nome="pesquisa" className="hidden size-[18px] sm:block" />
       </button>
     </form>
   );
