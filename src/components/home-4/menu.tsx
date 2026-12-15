@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { ABRIR_GAVETA } from "@/components/gaveta-carrinho";
 import { Icone } from "@/components/home-4/icone";
 import { useCarrinho } from "@/lib/carrinho";
 import { paginas, produtos } from "@/lib/dados";
@@ -61,8 +62,8 @@ function Pesquisa() {
         aria-expanded={aberta}
         onMouseDown={(e) => e.preventDefault()}
         onClick={(e) => {
-          // No telemóvel o campo abre por baixo da barra e o botão passa a «X»: fecha sempre; a pesquisa envia-se com o Enter.
-          if (aberta && campo.current?.value && matchMedia("(min-width: 40rem)").matches) return;
+          // Aberto, o botão é um «X» que fecha; o Enter no campo (clique sem rato) deixa o formulário pesquisar.
+          if (aberta && e.detail === 0 && document.activeElement === campo.current && campo.current?.value) return;
           e.preventDefault();
           // O campo tem de estar visível antes de receber o cursor.
           flushSync(() => setAberta(!aberta));
@@ -71,8 +72,7 @@ function Pesquisa() {
         }}
         className={`relative grid size-8 shrink-0 cursor-pointer place-items-center rounded-full ${aberta ? "text-white sm:text-marinho" : "text-white transition-colors duration-500 hover:bg-white/15"}`}
       >
-        <Icone nome={aberta ? "fechar" : "pesquisa"} className="size-[18px] sm:hidden" />
-        <Icone nome="pesquisa" className="hidden size-[18px] sm:block" />
+        <Icone nome={aberta ? "fechar" : "pesquisa"} className="size-[18px]" />
       </button>
     </form>
   );
@@ -123,7 +123,16 @@ export function MenuHome4() {
               <Icone nome="conta" className="size-[18px]" />
               <span className="max-[359px]:sr-only">Entrar</span>
             </Link>
-            <Link href="/carrinho" aria-label={`Carrinho (${total})`} className="relative grid size-8 place-items-center rounded-full text-white transition-colors hover:bg-white/15">
+            {/* O carrinho abre a barra lateral; o clique com Ctrl, Cmd ou botão do meio continua a ir à página. */}
+            <Link
+              href="/carrinho"
+              aria-label={`Carrinho (${total})`}
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || caminho === "/carrinho") return;
+                e.preventDefault();
+                dispatchEvent(new Event(ABRIR_GAVETA));
+              }}
+              className="relative grid size-8 place-items-center rounded-full text-white transition-colors hover:bg-white/15">
               <Icone nome="carrinho" className="size-[18px]" />
               <span className="absolute -top-1 -right-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#7fd4f5] px-1 text-[11px] font-bold text-marinho ring-2 ring-marinho">{total}</span>
             </Link>
