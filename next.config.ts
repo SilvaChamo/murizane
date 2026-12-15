@@ -1,4 +1,7 @@
+import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, watch, writeFileSync } from "node:fs";
+import { createConnection } from "node:net";
+import { homedir } from "node:os";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
@@ -78,6 +81,22 @@ async function copiarFotos() {
   }
 }
 
+// Ao arrancar o projecto local, abre o túnel SSH para a base de dados da Murizane (a mesma do site online) se ainda não estiver aberto.
+// shortcut: o IP do contentor (172.18.0.12) e o atalho «contabo» são os de hoje; se o Docker do servidor mudar o IP, actualizar aqui e em /etc/murinzane-site.env.
+function abrirTunelBd() {
+  const porta = process.env.MURIZANE_DB_PORT ?? "15432";
+  if (!["127.0.0.1", "localhost"].includes(process.env.MURIZANE_DB_HOST ?? "")) return;
+  const ligacao = createConnection({ host: "127.0.0.1", port: Number(porta) });
+  ligacao.on("connect", () => ligacao.destroy());
+  ligacao.on("error", () => {
+    const chave = path.join(homedir(), ".ssh/claude_contabo");
+    if (!existsSync(chave)) return;
+    const args = ["-N", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=30", "-i", chave, "-L", `127.0.0.1:${porta}:172.18.0.12:5432`, "contabo"];
+    // Separado do servidor de desenvolvimento: fica aberto depois de ele parar, e o próximo arranque reaproveita-o.
+    spawn("ssh", args, { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
+  });
+}
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -95,6 +114,7 @@ const nextConfig: NextConfig = {
 export default async function config(fase: string) {
   await copiarFotos();
   if (fase === PHASE_DEVELOPMENT_SERVER) {
+    abrirTunelBd();
     let espera: NodeJS.Timeout;
     for (const pasta of ["Produtos", "Slides", "Hero", "Transporte", "IMG", "BG"].map((p) => path.join(empresa, p)).filter(existsSync)) {
       watch(pasta, { recursive: true }, () => {

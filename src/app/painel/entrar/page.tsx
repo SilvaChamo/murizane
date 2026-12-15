@@ -45,13 +45,13 @@ async function ConteudoEntrar({ searchParams }: { searchParams: PageProps<"/pain
             <input type="checkbox" name="lembrar" className="size-4 accent-azul" />
             Lembrar-me
           </label>
-          {erro && <p className="text-sm font-bold text-red-600">E-mail ou senha incorretos</p>}
           <button type="submit" className="h-12 w-full rounded-full border-2 border-white/90 bg-white/40 text-[15px] font-bold text-marinho shadow-[0_0_0_4px_rgba(255,255,255,0.4),inset_0_1px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(11,47,107,0.14)] transition hover:bg-white/70">Entrar</button>
         </form>
         <div className="mt-6 flex items-center justify-between text-sm font-bold text-marinho/70">
           <span>Não registado? <Link href="/painel/registar" className="text-azul">Criar conta</Link></span>
           <Link href="/painel/recuperar" className="text-azul">Esqueceu a senha?</Link>
         </div>
+        {erro && <p role="alert" className="mt-4 text-center text-sm font-bold text-red-600">E-mail ou senha incorretos</p>}
       </div>
     </div>
   );
