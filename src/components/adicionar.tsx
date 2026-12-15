@@ -1,10 +1,14 @@
 "use client";
 
+import { ABRIR_GAVETA } from "@/components/gaveta-carrinho";
 import { definirQuantidade, useCarrinho } from "@/lib/carrinho";
 
 export function Adicionar({ id, nome, preco, icone }: { id: string; nome: string; preco?: string; icone?: React.ReactNode }) {
   const quantidade = useCarrinho()[id] ?? 0;
-  const juntar = () => definirQuantidade(id, quantidade + 1);
+  const juntar = () => {
+    definirQuantidade(id, quantidade + 1);
+    dispatchEvent(new Event(ABRIR_GAVETA));
+  };
   // Com ícone (cartões da página principal): mostra o preço; ao apontar, o círculo do carrinho desliza para a direita,
   // limpa o preço e deixa «Adicionar». Sem rato (telemóvel) fica o preço, e tocar junta ao carrinho.
   if (icone) {

@@ -4,6 +4,7 @@ import { BarraContactos } from "@/components/cabecalho";
 import { MenuHome4 } from "@/components/home-4/menu";
 import { RodapeHome4 } from "@/components/home-4/rodape";
 import { empresa } from "@/lib/dados";
+import { GavetaCarrinho } from "@/components/gaveta-carrinho";
 import { SiteOuPainel } from "@/components/site-ou-painel";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteOuPainel cabecalho={<><BarraContactos /><MenuHome4 /></>} rodape={<RodapeHome4 />}>
           {children}
         </SiteOuPainel>
+        <GavetaCarrinho />
       </body>
     </html>
   );
