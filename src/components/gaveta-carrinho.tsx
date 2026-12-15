@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Icone } from "@/components/home-4/icone";
-import { definirQuantidade, useCarrinho } from "@/lib/carrinho";
+import { definirQuantidade, esvaziar, useCarrinho } from "@/lib/carrinho";
 import { contas, mt } from "@/lib/encomenda";
 
 export const ABRIR_GAVETA = "carrinho-abrir";
@@ -59,6 +59,7 @@ export function GavetaCarrinho() {
             <p className="titulo-pequeno flex items-baseline justify-between">Total <span className="text-right">{totalTexto}</span></p>
             <Link href="/carrinho" className="botao w-full" onClick={fechar}>Ir para o pagamento</Link>
             <button type="button" className="botao botao-claro w-full" onClick={fechar}>Continuar a comprar</button>
+            <button type="button" className="cursor-pointer justify-self-center text-[13px] text-marinho/70 underline hover:text-azul" onClick={esvaziar}>Esvaziar o carrinho</button>
           </div>
         </>
       ) : (
