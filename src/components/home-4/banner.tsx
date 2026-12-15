@@ -51,7 +51,7 @@ const slides = [
   {
     etiqueta: "Há mais de 12 anos",
     titulo: ["Água mineral pura", "a qualquer ocasião"],
-    texto: "Fresca e sem gás, em garrafas e garrafão, para casa, trabalho, praia ou viagem",
+    texto: "Fresca e sem gás, em garrafas e garrafão, para casa, trabalho, praia, passeios ou viagem",
     accao: "Encomendar",
     href: "/produtos",
     imagem: praia,
