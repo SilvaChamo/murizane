@@ -33,7 +33,10 @@ export function GavetaCarrinho() {
       className="fixed inset-y-0 right-0 left-auto m-0 h-svh max-h-none w-[88vw] max-w-none sm:w-[24rem] lg:w-[26rem] bg-white p-0 text-marinho shadow-2xl backdrop:bg-marinho/40 open:flex open:flex-col"
     >
       <div className="flex items-center justify-between gap-3 bg-marinho px-5 py-4 text-white">
-        <h2 className="titulo-pequeno">O seu carrinho</h2>
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <h2 className="titulo-pequeno">O seu carrinho</h2>
+          {linhas.length > 0 && <button type="button" className="cursor-pointer text-[13px] text-white/70 underline hover:text-white" onClick={esvaziar}>Esvaziar o carrinho</button>}
+        </div>
         <button type="button" aria-label="Fechar o carrinho" className="grid size-10 cursor-pointer place-items-center rounded-full text-2xl leading-none hover:bg-white/15" onClick={fechar}>×</button>
       </div>
       {linhas.length ? (
@@ -59,14 +62,13 @@ export function GavetaCarrinho() {
             <p className="titulo-pequeno flex items-baseline justify-between">Total <span className="text-right">{totalTexto}</span></p>
             <Link href="/carrinho" className="botao w-full" onClick={fechar}>Ir para o pagamento</Link>
             <button type="button" className="botao botao-claro w-full" onClick={fechar}>Continuar a comprar</button>
-            <button type="button" className="cursor-pointer justify-self-center text-[13px] text-marinho/70 underline hover:text-azul" onClick={esvaziar}>Esvaziar o carrinho</button>
           </div>
         </>
       ) : (
         <div className="grid flex-1 content-center justify-items-center gap-3 p-8 text-center">
           <Icone nome="carrinho" className="size-12 text-azul" />
           <p className="descricao">O carrinho está vazio</p>
-          <button type="button" className="botao" onClick={fechar}>Continuar a comprar</button>
+          <Link href="/produtos" className="botao" onClick={fechar}>Continuar a comprar</Link>
         </div>
       )}
     </dialog>
