@@ -11,34 +11,26 @@ export const ABRIR_GAVETA = "carrinho-abrir";
 
 const passo = "botao botao-claro h-8 w-8 px-0 text-sm";
 
-// Barra lateral direita: abre quando se junta um produto e leva ao pagamento (/carrinho). Não bloqueia a página; no computador a página encolhe para a barra não tapar os produtos.
+// Barra lateral direita: abre quando se junta um produto e leva ao pagamento (/carrinho).
 export function GavetaCarrinho() {
   const caixa = useRef<HTMLDialogElement>(null);
   const { linhas, totalTexto } = contas(useCarrinho());
   const fechar = () => caixa.current?.close();
 
   useEffect(() => {
-    // Sem fundo escurecido nem bloqueio: o cliente continua a escolher produtos com a barra aberta.
     const abrir = () => {
-      if (!caixa.current || caixa.current.open) return;
-      caixa.current.show();
-      document.documentElement.classList.add("gaveta-aberta");
+      if (caixa.current && !caixa.current.open) caixa.current.showModal();
     };
-    const tecla = (e: KeyboardEvent) => e.key === "Escape" && caixa.current?.close();
     addEventListener(ABRIR_GAVETA, abrir);
-    addEventListener("keydown", tecla);
-    return () => {
-      removeEventListener(ABRIR_GAVETA, abrir);
-      removeEventListener("keydown", tecla);
-    };
+    return () => removeEventListener(ABRIR_GAVETA, abrir);
   }, []);
 
   return (
     <dialog
       ref={caixa}
       aria-label="O seu carrinho"
-      onClose={() => document.documentElement.classList.remove("gaveta-aberta")}
-      className="fixed z-50 inset-y-0 right-0 left-auto m-0 h-svh max-h-none w-[88vw] max-w-none sm:w-[24rem] lg:w-[26rem] bg-white p-0 text-marinho shadow-2xl open:flex open:flex-col"
+      onClick={(e) => e.target === e.currentTarget && fechar()}
+      className="fixed inset-y-0 right-0 left-auto m-0 h-svh max-h-none w-[88vw] max-w-none sm:w-[24rem] lg:w-[26rem] bg-white p-0 text-marinho shadow-2xl backdrop:bg-marinho/40 open:flex open:flex-col"
     >
       <div className="flex items-center justify-between gap-3 bg-marinho px-5 py-4 text-white">
         <h2 className="titulo-pequeno">O seu carrinho</h2>
