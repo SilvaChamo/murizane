@@ -51,7 +51,7 @@ const slides = [
   {
     etiqueta: "Há mais de 12 anos",
     titulo: ["Água mineral pura", "para dias de praia"],
-    texto: "Captada a 68 metros de profundidade, sem gás, em garrafas e garrafão",
+    texto: "Fresca e sem gás, em garrafas e garrafão, para levar para a praia",
     accao: "Encomendar",
     href: "/produtos",
     imagem: praia,
